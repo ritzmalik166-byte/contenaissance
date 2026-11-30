@@ -1882,3 +1882,359 @@ button.sv-phone__screen {
     display: none;
   }
 }
+
+/* =====================================================
+   01 · FILM BAND — a film strip bent round Mars like a ring
+===================================================== */
+.sv-band {
+  --R: min(24vw, 460px);                 /* ring radius */
+  --step: 19deg;                          /* angle per segment */
+  --sw: calc(var(--R) * 0.3348 + 1px);    /* 2·R·tan(step/2): segments tile seamlessly */
+  /* portrait frames: the films are vertical (9:16), so they show whole */
+  --sh: calc((var(--sw) - 6px) * 16 / 9 + 44px);
+  /* arrives from the right edge of the screen as the chapter comes on */
+  transform: translateX(65vw) scale(0.9);
+  opacity: 0;
+  transition: transform 1.6s var(--ease) 0.15s, opacity 1s var(--ease) 0.15s;
+}
+.sv-world.is-on .sv-band {
+  transform: none;
+  opacity: 1;
+}
+.sv-band__stage {
+  position: relative;
+  height: min(62vh, 580px);
+  perspective: 1700px;
+  perspective-origin: 50% 20%;
+}
+.sv-band__track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  /* tilted like a planetary ring; the scroll carries the band round the world */
+  transform: translateZ(calc(var(--R) * -1)) rotateZ(-10deg) rotateX(-17deg) rotateY(calc((var(--p, 0.5) - 0.5) * -150deg));
+  transition: transform 0.2s linear;
+}
+.sv-band__seg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--sw);
+  height: var(--sh);
+  padding: 22px 3px;
+  border: 0;
+  background: linear-gradient(180deg, #161618, #0b0b0c);
+  transform: translate(-50%, -50%) rotateY(calc((var(--i) - var(--mid)) * var(--step))) translateZ(var(--R));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* sprocket holes along both edges of every segment */
+.sv-band__seg::before,
+.sv-band__seg::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, transparent 0 4px, rgba(243, 238, 228, 0.22) 4px 14px, transparent 14px 20px);
+}
+.sv-band__seg::before {
+  top: 7px;
+}
+.sv-band__seg::after {
+  bottom: 7px;
+}
+.sv-band__seg:first-child {
+  border-radius: 6px 0 0 6px;
+}
+.sv-band__seg:last-child {
+  border-radius: 0 6px 6px 0;
+}
+.sv-band__pic {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #111;
+}
+.sv-band__pic img,
+.sv-band__pic video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sv-band__seg--hero {
+  cursor: pointer;
+  pointer-events: auto;
+}
+.sv-band__seg--hero .sv-band__pic {
+  outline: 1px solid var(--gold);
+}
+.sv-band__seg--hero .sv-play {
+  width: 42px;
+  height: 42px;
+}
+/* the edge segments fade, so the band trails off instead of ending abruptly */
+.sv-band__seg:first-child .sv-band__pic,
+.sv-band__seg:last-child .sv-band__pic {
+  opacity: 0.55;
+}
+@media (max-width: 1100px) {
+  .sv-band {
+    --R: 30vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-band__track {
+    transform: translateZ(calc(var(--R) * -1)) rotateZ(-10deg) rotateX(-17deg);
+  }
+}
+
+/* every frame is a film: a hover lifts it, its play button shows */
+.sv-band__seg {
+  cursor: pointer;
+  pointer-events: auto;
+}
+.sv-band__seg .sv-play {
+  width: 38px;
+  height: 38px;
+  opacity: 0;
+  transition: opacity 0.3s, background 0.4s, scale 0.5s var(--ease);
+}
+.sv-band__seg--hero .sv-play,
+.sv-band__seg:hover .sv-play {
+  opacity: 1;
+}
+.sv-band__seg:hover .sv-play {
+  background: var(--gold);
+}
+.sv-band__seg:hover .sv-band__pic {
+  outline: 1px solid var(--gold-2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-band {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+}
+
+/* =====================================================
+   01 · SATURN-STYLE FILM RING round Mars (pinned by the
+   engine to the planet's centre, sized by its radius --r)
+===================================================== */
+.sv-r3-beat {
+  top: 0;
+  left: 0;
+}
+.sv-r3 {
+  --R: calc(var(--r, 300px) * 1.34);         /* ring radius */
+  --step: calc(360deg / 17);
+  --sw: calc(var(--R) * 0.3741 + 1px);        /* 2·R·tan(step/2): frames tile seamlessly */
+  --sh: calc((var(--sw) - 4px) * 9 / 16 + 24px); /* cinematic 16:9 frames + sprocket rails */
+  --T: 7px;                                   /* the strip's thickness */
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* arrives from the right edge of the screen as the chapter comes on */
+  transform: translateX(60vw);
+  opacity: 0;
+  transition: transform 1.8s var(--ease) 0.1s, opacity 1.1s var(--ease) 0.1s;
+}
+.sv-world.is-on .sv-r3 {
+  transform: none;
+  opacity: 1;
+}
+.sv-r3__meta {
+  position: absolute;
+  top: calc(var(--r, 300px) * -1 - 70px);
+  left: 50%;
+  display: flex;
+  gap: 22px;
+  margin: 0 !important;
+  white-space: nowrap;
+  color: var(--ink-2) !important;
+  translate: -50% 0;
+}
+/* each layer is a big square centred on the planet */
+.sv-r3__layer {
+  position: absolute;
+  top: calc(var(--R) * -1.6);
+  left: calc(var(--R) * -1.6);
+  width: calc(var(--R) * 3.2);
+  height: calc(var(--R) * 3.2);
+  pointer-events: none;
+}
+/* the far half is hidden wherever the planet's disc is (it passes behind Mars) */
+.sv-r3__layer--back {
+  /* feathered, not a hard edge: the far half melts into darkness as it nears the
+     planet, so the exact point where it passes behind Mars is never seen */
+  /* nothing of the far half is ever drawn over the planet (no texture showing
+     through it); outside the disc it fades in from the limb */
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--r, 300px) + 2px), rgba(0, 0, 0, 0.45) calc(var(--r, 300px) * 1.1), #000 calc(var(--r, 300px) * 1.26));
+  mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--r, 300px) + 2px), rgba(0, 0, 0, 0.45) calc(var(--r, 300px) * 1.1), #000 calc(var(--r, 300px) * 1.26));
+  filter: brightness(0.55);
+}
+.sv-r3__space {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  perspective: 1900px;
+  perspective-origin: 0 -60%;
+}
+.sv-r3__tilt {
+  transform-style: preserve-3d;
+  /* seen a little from above, rising to the right */
+  transform: rotateZ(-10deg) rotateX(-17deg);
+}
+.sv-r3__spin {
+  transform-style: preserve-3d;
+  animation: sv-r3-spin 90s linear infinite;
+}
+.sv-world:not(.is-live) .sv-r3__spin,
+.sv-r3:hover .sv-r3__spin {
+  animation-play-state: paused;
+}
+@keyframes sv-r3-spin {
+  to { transform: rotateY(-360deg); }
+}
+.sv-r3__band {
+  transform-style: preserve-3d;
+  transform: rotateY(calc((var(--p, 0.5) - 0.5) * -70deg));
+  transition: transform 0.25s linear;
+}
+.sv-r3__seg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: var(--sw);
+  height: var(--sh);
+  padding: 0;
+  border: 0;
+  background: none;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateY(calc(var(--i) * var(--step))) translateZ(var(--R));
+}
+.sv-r3__layer--front .sv-r3__seg {
+  cursor: pointer;
+  pointer-events: auto;
+}
+/* faces: the outside (pictures) and the inside (film base) */
+.sv-r3__face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 12px 2px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.sv-r3__face--out {
+  background: linear-gradient(180deg, #1c140e, #0a0806 45%, #0a0806 55%, #1c140e);
+}
+.sv-r3__face--in {
+  transform: rotateY(180deg);
+  background: linear-gradient(180deg, #120d09, #060504 50%, #120d09);
+}
+/* the inside: the pictures seen faintly through the film, mirrored */
+.sv-r3__face--in img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.28;
+  filter: sepia(0.6) brightness(0.6);
+}
+/* sprockets, on both sides */
+.sv-r3__face::before,
+.sv-r3__face::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, transparent 0 2px, rgba(255, 214, 170, 0.42) 2px 7px, transparent 7px 10px);
+}
+.sv-r3__face--in::before,
+.sv-r3__face--in::after {
+  opacity: 0.25;
+}
+.sv-r3__face::before { top: 4px; }
+.sv-r3__face::after { bottom: 4px; }
+.sv-r3__pic {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1px;
+  background: #111;
+}
+.sv-r3__pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.05);
+}
+/* light from the planet's side, shade toward the other edge */
+.sv-r3__pic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(255, 120, 40, 0.16), transparent 40%, rgba(0, 0, 0, 0.4));
+  pointer-events: none;
+}
+.sv-r3__seg .sv-play {
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  transition: opacity 0.3s, background 0.4s;
+}
+.sv-r3__seg:hover .sv-play {
+  opacity: 1;
+  background: var(--gold);
+}
+.sv-r3__seg:hover .sv-r3__pic {
+  filter: brightness(1.15);
+}
+/* the ring's shadow across the planet, just below the near half */
+.sv-r3__shade {
+  display: none;
+  position: absolute;
+  top: calc(var(--r, 300px) * 0.12);
+  left: 0;
+  width: calc(var(--r, 300px) * 2.05);
+  height: calc(var(--r, 300px) * 0.42);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, rgba(0, 0, 0, 0.55), transparent 70%);
+  transform: translate(-50%, 0) rotate(-10deg);
+  pointer-events: none;
+  /* only on the planet: clipped to its disc (whose centre sits 0.12r above this box) */
+  -webkit-mask-image: radial-gradient(circle at 50% calc(var(--r, 300px) * -0.12), #000 calc(var(--r, 300px) - 2px), transparent var(--r, 300px));
+  mask-image: radial-gradient(circle at 50% calc(var(--r, 300px) * -0.12), #000 calc(var(--r, 300px) - 2px), transparent var(--r, 300px));
+}
+@media (max-width: 760px) {
+  .sv-r3__meta {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-r3 {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+  .sv-r3__spin {
+    animation: none;
+  }
+}

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useJStep, useJActive, scrollToProgress } from '../hooks';
 import Button from '../ui/Button';
 import { Kicker } from '../ui/Text';
-import Showcase from './Showcases';
+import Showcase, { FilmRing } from './Showcases';
 import { intro, worlds, process, finale } from '@/lib/journey/services-data';
 import { site } from '@/lib/journey/data';
 
@@ -162,14 +162,23 @@ export function WorldChapter({ w }) {
           </Link>
         </div>
 
-        <div className="j-beat sv-show" data-in="0.15" data-out="0.95" data-progress onPointerEnter={hover(true)} onPointerLeave={(e) => (hover(false)(), untilt(e))} onPointerMove={tilt}>
-          <div className="sv-tilt">
-            <div className="sv-tilt__in">
-              <Showcase kind={w.show} live={active && on} />
-              <span className="sv-tilt__glare" aria-hidden="true" />
+        {w.show === 'film' ? (
+          // a planetary ring of films, pinned to the planet by the engine
+          <div className="j-anchor sv-r3-anchor" data-anchor={`p-${w.index}`}>
+            <div className="j-beat sv-r3-beat" data-in="0.1" data-out="0.95" data-progress>
+              <FilmRing live={active && on} />
             </div>
           </div>
-        </div>
+        ) : (
+          <div className="j-beat sv-show" data-in="0.15" data-out="0.95" data-progress onPointerEnter={hover(true)} onPointerLeave={(e) => (hover(false)(), untilt(e))} onPointerMove={tilt}>
+            <div className="sv-tilt">
+              <div className="sv-tilt__in">
+                <Showcase kind={w.show} live={active && on} />
+                <span className="sv-tilt__glare" aria-hidden="true" />
+              </div>
+            </div>
+          </div>
+        )}
 
         <p className="j-beat sv-count" data-in="0.1" data-out="0.96" aria-hidden="true">
           <b>{w.code}</b> / {pad2(worlds.length)}

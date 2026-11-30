@@ -26,32 +26,34 @@ function useTicker(live, ms, start = 0) {
 
 const tc = (s) => `00:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
-/* 01 · AI brand films — a film strip, the first frame plays */
+/* 01 · AI brand films — a curved film band wrapped round the planet like a ring.
+   Every frame is a segment of the strip (sprockets and all), angled a step
+   further round a tilted ring; the scroll turns the band round the world (--p
+   from the engine). It flies in from the right as the chapter arrives. Each
+   frame is a real film: the front one plays, any one opens the player */
 function FilmShow({ live }) {
   const t = useTicker(live, 1000, 24);
-  const [a] = media.film;
-  const F = media.filmFrames;
-  const k = Math.floor(t / 3);
-  const b = { poster: F[k % F.length] };
-  const c = { poster: F[(k + 2) % F.length] };
+  const R = media.filmReel;
+  const mid = Math.floor(R.length / 2);
   return (
-    <div className="sv-film">
+    <div className="sv-band" style={{ '--n': R.length, '--mid': mid }}>
       <p className="sv-film__meta ij-mono">
         <i className="sv-rec" aria-hidden="true" /> REC <span>{tc(t)}</span>
         <span>2.39 : 1</span>
         <span className="sv-hide-sm">Contenaissance / AI Brand Films</span>
       </p>
-      <div className="sv-film__strip">
-        <button type="button" className="sv-film__frame sv-film__frame--hero" onClick={() => openVideo(a.full, a.poster)} data-cursor="PLAY" aria-label="Play an AI brand film">
-          <LiveVideo src={a.preview} poster={a.poster} live={live} />
-          <span className="sv-play" aria-hidden="true" />
-        </button>
-        <span className="sv-film__frame sv-swap" key={`b${k}`}>
-          <img src={b.poster} alt="" loading="lazy" decoding="async" />
-        </span>
-        <span className="sv-film__frame sv-swap" key={`c${k}`} style={{ animationDelay: '0.25s' }}>
-          <img src={c.poster} alt="" loading="lazy" decoding="async" />
-        </span>
+      <div className="sv-band__stage">
+        <div className="sv-band__track">
+          {R.map((m, i) => (
+            <button key={m.poster} type="button" className={`sv-band__seg${i === mid ? ' sv-band__seg--hero' : ''}`} style={{ '--i': i }} onClick={() => openVideo(m.full, m.poster)} data-cursor="PLAY" aria-label={`Play film ${i + 1}`}>
+              <span className="sv-band__pic">
+                {/* the three frames facing us play; the rest show their poster */}
+                <LiveVideo src={m.preview} poster={m.poster} live={live && Math.abs(i - mid) <= 1} />
+                <span className="sv-play" aria-hidden="true" />
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -305,6 +307,77 @@ function NetworkShow({ live }) {
             </g>
           ))}
         </svg>
+      </div>
+    </div>
+  );
+}
+
+/* 01 · AI brand films — a planetary ring round Mars itself. It is pinned by the
+   engine to the planet's centre and sized from its on-screen radius (--r), so it
+   always wraps the world. The ring is a continuous film band (frames + sprockets)
+   on a tilted orbit with a glowing orange orbit line; only the half in front of
+   the planet faces us (the back half is hidden behind the world). It spins
+   slowly and turns further with the scroll (--p). Click any frame to play it */
+const RING_N = 17; // frame count: wide enough to read each thumbnail, many enough for a smooth curve
+/** one layer of the ring: 'front' shows the picture side (the near half faces us),
+    'back' shows the film's inner side (only the far half faces us) */
+function RingLayer({ side, live }) {
+  const R = media.filmReel;
+  return (
+    <div className="sv-r3__space">
+      <div className="sv-r3__tilt">
+        <div className="sv-r3__spin">
+          <div className="sv-r3__band">
+            {Array.from({ length: RING_N }, (_, i) => {
+              const m = R[i % R.length];
+              if (side === 'back') {
+                return (
+                  <span key={i} className="sv-r3__seg sv-r3__seg--back" style={{ '--i': i }} aria-hidden="true">
+                    <span className="sv-r3__face sv-r3__face--in">
+                      <img src={m.poster} alt="" loading="lazy" decoding="async" />
+                    </span>
+                  </span>
+                );
+              }
+              return (
+                <button key={i} type="button" className="sv-r3__seg" style={{ '--i': i }} onClick={() => openVideo(m.full, m.poster)} data-cursor="PLAY" aria-label={`Play film ${(i % R.length) + 1}`} tabIndex={i < R.length ? 0 : -1}>
+                  <span className="sv-r3__face sv-r3__face--out">
+                    <span className="sv-r3__pic">
+                      <img src={m.poster} alt="" loading="lazy" decoding="async" />
+                      <span className="sv-play" aria-hidden="true" />
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* 01 · AI brand films — a Saturn-style ring of film round Mars. Pinned by the
+   engine to the planet's centre and sized from its on-screen radius (--r).
+   Two layers share one orbit: the far half (the film's inner side) is drawn
+   behind and masked out where the planet's disc is, the near half (the
+   pictures) passes in front; a soft shadow of the ring falls on the planet.
+   It spins slowly and turns further with the scroll (--p). Click a frame */
+export function FilmRing({ live }) {
+  const t = useTicker(live, 1000, 24);
+  return (
+    <div className="sv-r3">
+      <p className="sv-r3__meta ij-mono" aria-hidden="true">
+        <i className="sv-rec" /> REC <span>{tc(t)}</span>
+        <span>2.39 : 1</span>
+        <span>Contenaissance / AI Brand Films</span>
+      </p>
+      <div className="sv-r3__layer sv-r3__layer--back" aria-hidden="true">
+        <RingLayer side="back" live={live} />
+      </div>
+      <span className="sv-r3__shade" aria-hidden="true" />
+      <div className="sv-r3__layer sv-r3__layer--front">
+        <RingLayer side="front" live={live} />
       </div>
     </div>
   );
