@@ -113,7 +113,7 @@ export function FinaleChapter() {
   return (
     <section id="frontier" className="j-ch lp-finale" data-ch="finale" aria-labelledby="lp-finale-title">
       <div className="j-stage">
-        <div className="j-beat j-center lp-finale__inner" data-in="0.25" data-out="9">
+        <div className="j-beat j-center lp-finale__inner" data-in="-1" data-out="9">
           <Kicker>{finale.kicker}</Kicker>
           <h2 id="lp-finale-title" className="j-display j-display--lg">
             {finale.title[0]}

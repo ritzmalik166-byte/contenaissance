@@ -13,7 +13,7 @@
 
 /* chapter lengths (scroll distance = height − 100vh) */
 .lp-hero { height: 135vh; }
-.lp-finale { height: 220vh; }
+.lp-finale { height: 130vh; }
 
 .lp-live {
   display: inline-flex;
@@ -324,15 +324,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  width: 100%;
-  padding: 20px 24px;
+  gap: 14px;
+  /* the site's standard pill size, not a full-width bar */
+  width: auto;
+  padding: 19px 30px;
   border: 0;
   border-radius: 999px;
   background: var(--gold);
   color: #0b0905;
-  font: 500 12.5px/1 var(--font-body);
-  letter-spacing: 0.26em;
+  font: 500 12px/1 var(--font-body);
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   box-shadow: 0 0 40px rgba(233, 185, 73, 0.3);
   cursor: pointer;
@@ -834,7 +835,10 @@
   top: 44%;
 }
 /* the blue air above the night-side horizon (the planet itself is WebGL) */
+/* retired: this glow lived in the scrolling stage, so it slid up with the copy
+   while the planet (WebGL) stayed put — the 3D horizon carries its own air glow */
 .lp-finale .j-stage::before {
+  display: none;
   content: '';
   position: absolute;
   right: -10%;

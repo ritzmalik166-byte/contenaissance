@@ -1013,13 +1013,12 @@ button.ms-tile__card {
 }
 /* the gold line shimmers across the accent once */
 .ms-accent {
-  background: linear-gradient(100deg, var(--gold) 40%, #fff1c9 50%, var(--gold) 60%) 200% 0 / 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #e9b949;
+  -webkit-text-fill-color: #e9b949;
+  text-shadow: none;
 }
 .is-ready .ms-accent {
-  animation: ms-rise 1.4s var(--ease) 1s forwards, ms-sheen 2.4s var(--ease) 2.2s forwards;
+  animation: ms-rise 1.4s var(--ease) 1s forwards;
 }
 @keyframes ms-sheen {
   to { background-position: -50% 0; }
@@ -1066,4 +1065,13 @@ button.ms-tile__card {
 .ms-mission--last .ms-mission__media .ms-shot,
 .ms-mission--last .ms-mission__copy {
   --e: 0 !important;
+}
+
+/* 2. the portfolio page carries no chapter HUD (01, 02 …) */
+.ms .j-hud {
+  display: none !important;
+}
+/* hero title as in the design: a calmer weight, no glow */
+.ms-hero__title {
+  text-shadow: none;
 }

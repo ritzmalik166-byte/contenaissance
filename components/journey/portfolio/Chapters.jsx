@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { openVideo } from '@/components/VideoModal';
 import { useJStep, useJActive } from '../hooks';
 import Button from '../ui/Button';
@@ -161,9 +161,12 @@ export function FinaleChapter() {
   const launched = t === COUNT.length - 1;
   const words = (line, o) =>
     line.split(' ').map((w, i) => (
-      <span key={i} className="ms-word">
-        <span style={{ '--d': `${(o + i) * 0.08}s` }}>{w}</span>{' '}
-      </span>
+      // the space sits between the word boxes: inside an inline-block it collapses
+      <Fragment key={i}>
+        <span className="ms-word">
+          <span style={{ '--d': `${(o + i) * 0.08}s` }}>{w}</span>
+        </span>{' '}
+      </Fragment>
     ));
   return (
     <section ref={ref} id="launch" className={`j-ch ms-finale${active ? ' is-live' : ''}${launched ? ' is-launched' : ''}`} data-ch="finale" aria-labelledby="ms-finale-title">
