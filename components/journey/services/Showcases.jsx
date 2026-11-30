@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { openVideo } from '@/components/VideoModal';
 import { media } from '@/lib/journey/services-data';
 import LiveVideo from '../ui/LiveVideo';
@@ -58,6 +58,25 @@ function FilmShow({ live }) {
 }
 
 /* 02 · Digital-first content — three phones, feed / story / reel */
+function Phone({ m, i, live }) {
+  const bar = useRef(null);
+  return (
+    <figure className={`sv-phone sv-phone--${i}`}>
+      <button type="button" className="sv-phone__screen" onClick={() => openVideo(m.full || m.preview, m.poster)} data-cursor="PLAY" aria-label={`Play ${m.label} video`}>
+        <LiveVideo src={m.preview} poster={m.poster} live={live} progressRef={bar} />
+        <span className="sv-phone__notch" aria-hidden="true" />
+        <span className="sv-phone__bar" aria-hidden="true">
+          <i ref={bar} />
+        </span>
+        <span className="sv-heart" aria-hidden="true">
+          ♥
+        </span>
+        {m.caption && <span className="sv-phone__cap">{m.caption}</span>}
+      </button>
+      <figcaption className="ij-mono">{m.label}</figcaption>
+    </figure>
+  );
+}
 function PhonesShow({ live }) {
   return (
     <div className="sv-phones">
@@ -65,20 +84,7 @@ function PhonesShow({ live }) {
         <b aria-hidden="true">✦</b> New drop is live
       </span>
       {media.phones.map((m, i) => (
-        <figure key={m.label} className={`sv-phone sv-phone--${i}`}>
-          <div className="sv-phone__screen">
-            <LiveVideo src={m.preview} poster={m.poster} live={live} />
-            <span className="sv-phone__notch" aria-hidden="true" />
-            <span className="sv-phone__bar" aria-hidden="true">
-              <i />
-            </span>
-            <span className="sv-heart" aria-hidden="true">
-              ♥
-            </span>
-            {m.caption && <span className="sv-phone__cap">{m.caption}</span>}
-          </div>
-          <figcaption className="ij-mono">{m.label}</figcaption>
-        </figure>
+        <Phone key={m.label} m={m} i={i} live={live} />
       ))}
     </div>
   );
@@ -89,35 +95,63 @@ const STAGES = ['Launch', 'Learn', 'Optimise', 'Scale'];
 const ABC = ['A', 'B', 'C', 'D'];
 const STAT = ['CTR 2.1%', 'CTR 3.4%', 'CTR 4.8%', 'ROAS 5.2×'];
 function CampaignShow({ live }) {
-  const n = useTicker(live, 1500, 1);
-  const s = n % 4;
   const C = media.campaign;
+  const [n, setN] = useState(1);
+  const [hold, setHold] = useState(false);
+  // advances slowly on its own; pauses while the pointer is over it
+  useEffect(() => {
+    if (!live || hold) return undefined;
+    const id = setInterval(() => setN((x) => x + 1), 3800);
+    return () => clearInterval(id);
+  }, [live, hold, n]);
+  const go = (d) => setN((x) => (x + d + C.length * 100) % (C.length * 100));
+  const s = n % 4;
   const lead = n % C.length;
   const alt = (n + 1) % C.length;
   return (
-    <div className="sv-camp">
+    <div className={`sv-camp${hold ? ' is-held' : ''}`} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
       <div className="sv-camp__dash">
         <p className="ij-mono">
-          <i className="sv-dot" aria-hidden="true" /> Campaign intelligence / live
+          <i className="sv-dot" aria-hidden="true" /> Campaign intelligence / {hold ? 'paused' : 'live'}
         </p>
         <ol>
           {STAGES.map((x, i) => (
             <li key={x} className={`${i <= s ? 'is-on' : ''}${i === s ? ' is-cur' : ''}`}>
-              <i aria-hidden="true" />
-              <span>{x}</span>
+              <button type="button" onClick={() => setN(i)} aria-label={`Show stage ${x}`}>
+                <i aria-hidden="true" />
+                <span>{x}</span>
+              </button>
             </li>
           ))}
         </ol>
       </div>
-      <figure className="sv-camp__lead" key={`l${lead}`}>
-        <img src={C[lead]} alt="" loading="lazy" decoding="async" />
+      {/* every variant stays mounted; the current one cross-fades in */}
+      <figure className="sv-camp__lead">
+        {C.map((src, i) => (
+          <img key={src} className={i === lead ? 'is-cur' : ''} src={src} alt="" loading="lazy" decoding="async" />
+        ))}
         <figcaption className="sv-badge sv-badge--gold">Variant {ABC[lead]} · Leading</figcaption>
-        <span className="sv-stat ij-mono">
+        <span key={s} className="sv-stat ij-mono">
           {STAGES[s]} · {STAT[s]}
         </span>
+        <div className="sv-camp__nav">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous variant" data-cursor="PREV">
+            ←
+          </button>
+          <span className="sv-camp__dots" aria-hidden="true">
+            {C.map((src, i) => (
+              <i key={src} className={i === lead ? 'is-cur' : ''} />
+            ))}
+          </span>
+          <button type="button" onClick={() => go(1)} aria-label="Next variant" data-cursor="NEXT">
+            →
+          </button>
+        </div>
       </figure>
-      <figure className="sv-camp__alt" key={`a${alt}`}>
-        <img src={C[alt]} alt="" loading="lazy" decoding="async" />
+      <figure className="sv-camp__alt">
+        {C.map((src, i) => (
+          <img key={src} className={i === alt ? 'is-cur' : ''} src={src} alt="" loading="lazy" decoding="async" />
+        ))}
         <figcaption className="sv-badge">Variant {ABC[alt]}</figcaption>
       </figure>
     </div>
@@ -128,14 +162,25 @@ function CampaignShow({ live }) {
 const SWATCHES = ['#f3eee4', '#e9b949', '#0b0b0b', '#8fa8ff'];
 const APPS = ['Brand key visual', 'Film title card', 'Web landing', 'Social system'];
 function IdentityShow({ live }) {
-  const n = useTicker(live, 2200, 0);
+  const [n, setN] = useState(0);
+  const [hold, setHold] = useState(false);
+  // changes slowly; stays put while the pointer is over the board
+  useEffect(() => {
+    if (!live || hold) return undefined;
+    const id = setInterval(() => setN((x) => x + 1), 4200);
+    return () => clearInterval(id);
+  }, [live, hold]);
   const k = n % media.identity.length;
   return (
-    <div className="sv-id">
+    <div className="sv-id" onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
       <span className="sv-id__grid" aria-hidden="true" />
       <figure className="sv-id__img">
-        <img key={k} className="sv-swap" src={media.identity[k]} alt="" loading="lazy" decoding="async" />
-        <figcaption className="sv-badge">{APPS[k]}</figcaption>
+        {media.identity.map((src, i) => (
+          <img key={src} className={`sv-id__slide${i === k ? ' is-cur' : ''}`} src={src} alt="" loading="lazy" decoding="async" />
+        ))}
+        <figcaption key={k} className="sv-badge sv-id__cap">
+          {APPS[k]}
+        </figcaption>
       </figure>
       <div className="sv-id__type">
         <b>Aa</b>
@@ -154,23 +199,40 @@ function IdentityShow({ live }) {
 /* 05 · AI creative services — prompt → model → frame, the image resolves */
 const PIPE = ['Prompt', 'Model', 'Frame'];
 function CreativeShow({ live }) {
-  const n = useTicker(live, 1600, 2);
+  const S = media.creative;
+  const [n, setN] = useState(2);
+  const [hold, setHold] = useState(false);
+  // slow steps; paused while the pointer is over the board
+  useEffect(() => {
+    if (!live || hold) return undefined;
+    const id = setInterval(() => setN((x) => x + 1), 3200);
+    return () => clearInterval(id);
+  }, [live, hold, n]);
   const k = n % 3;
-  const pk = Math.floor(n / 3);
-  const pair = media.creative[pk % media.creative.length];
+  const pk = Math.floor(n / 3) % S.length;
   return (
-    <div className={`sv-gen is-k${k}`}>
-      <figure className="sv-gen__card sv-gen__card--back">
-        <img key={`b${pk}`} className="sv-swap" src={pair[0]} alt="" loading="lazy" decoding="async" />
-      </figure>
-      <figure className="sv-gen__card sv-gen__card--front">
-        <img key={`f${pk}`} src={pair[1]} alt="" loading="lazy" decoding="async" />
-        <span className="sv-gen__noise" aria-hidden="true" />
-      </figure>
+    <div className={`sv-gen is-k${k}`} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
+      <div className="sv-gen__stage">
+        <figure className="sv-gen__card sv-gen__card--back">
+          {S.map((m, i) => (
+            <img key={m.image} className={`sv-gen__slide${i === pk ? ' is-cur' : ''}`} src={m.image} alt="" loading="lazy" decoding="async" />
+          ))}
+        </figure>
+        <button type="button" className="sv-gen__card sv-gen__card--front" onClick={() => openVideo(S[pk].video, S[pk].poster)} data-cursor="PLAY" aria-label="Play the final frame">
+          {S.map((m, i) => (
+            <span key={m.video} className={`sv-gen__slide${i === pk ? ' is-cur' : ''}`}>
+              <LiveVideo src={m.video} poster={m.poster} live={live && i === pk} />
+            </span>
+          ))}
+          <span className="sv-gen__noise" aria-hidden="true" />
+        </button>
+      </div>
       <ol className="sv-gen__pipe">
         {PIPE.map((x, i) => (
           <li key={x} className={i === k ? 'is-cur' : i < k ? 'is-done' : ''}>
-            {x}
+            <button type="button" onClick={() => setN(Math.floor(n / 3) * 3 + i)} aria-pressed={i === k}>
+              {x}
+            </button>
           </li>
         ))}
       </ol>
@@ -187,35 +249,61 @@ const NODES = [
   { t: 'Paid media', x: 76, y: 58 },
   { t: 'Web', x: 14, y: 94 },
 ];
+// the chart plots the channels in this order: Web → Paid media → Social → Search
+const ORDER = [3, 2, 1, 0];
+const PTS = [
+  { x: 8, y: 76 },
+  { x: 74, y: 62 },
+  { x: 140, y: 36 },
+  { x: 192, y: 10 },
+];
+// one smooth (Catmull-Rom) segment per leg, so every leg ends exactly on its point
+const SEGS = PTS.slice(0, -1).map((p, i) => {
+  const a = PTS[Math.max(0, i - 1)];
+  const b = PTS[i + 1];
+  const c = PTS[Math.min(PTS.length - 1, i + 2)];
+  const r = (v) => Math.round(v * 10) / 10;
+  return `M${p.x} ${p.y} C ${r(p.x + (b.x - a.x) / 6)} ${r(p.y + (b.y - a.y) / 6)}, ${r(b.x - (c.x - p.x) / 6)} ${r(b.y - (c.y - p.y) / 6)}, ${b.x} ${b.y}`;
+});
+const GROWTH = ['+24%', '+68%', '+112%', '+160%'];
 function NetworkShow({ live }) {
-  const n = useTicker(live, 1400, 0);
-  const cur = n % NODES.length;
-  const reach = 120 + ((n * 37) % 80) + n * 3;
+  const n = useTicker(live, 1900, 0);
+  // four steps add a point each, a fifth holds the full curve, then it replots
+  const step = n % 5;
+  const shown = Math.min(step, 3);
+  const cur = step < 4 ? ORDER[step] : -1;
+  const loop = Math.floor(n / 5);
   return (
     <div className="sv-net">
       <svg className="sv-net__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        {NODES.map((n) => (
-          <line key={n.t} className={NODES[cur] === n ? 'is-cur' : ''} x1={HUB.x} y1={HUB.y} x2={n.x} y2={n.y} vectorEffect="non-scaling-stroke" />
+        {NODES.map((nd, i) => (
+          <line key={nd.t} className={i === cur ? 'is-cur' : ''} x1={HUB.x} y1={HUB.y} x2={nd.x} y2={nd.y} vectorEffect="non-scaling-stroke" />
         ))}
+        {/* a signal shoots from the hub to the channel being plotted */}
+        {cur >= 0 && <line key={`shot${n}`} className="sv-net__shot" x1={HUB.x} y1={HUB.y} x2={NODES[cur].x} y2={NODES[cur].y} pathLength="1" vectorEffect="non-scaling-stroke" />}
       </svg>
       <span className="sv-net__hub" style={{ left: `${HUB.x}%`, top: `${HUB.y}%` }} aria-hidden="true" />
-      {NODES.map((n, i) => (
-        <span key={n.t} className={`sv-net__node ij-mono${i === cur ? ' is-cur' : ''}`} style={{ left: `${n.x}%`, top: `${n.y}%`, '--i': i }}>
-          <i aria-hidden="true" />
-          {n.t}
+      {NODES.map((nd, i) => (
+        <span key={nd.t} className={`sv-net__node ij-mono${i === cur ? ' is-cur' : ''}`} style={{ left: `${nd.x}%`, top: `${nd.y}%`, '--i': i }}>
+          <i aria-hidden="true">{i === cur && <b key={n} className="sv-net__ping" />}</i>
+          {nd.t}
         </span>
       ))}
       <div className="sv-net__chart">
         <p className="ij-mono">
-          Signal growth · {NODES[cur].t} <b className="sv-net__count">+{reach}%</b>
+          Signal growth · {NODES[ORDER[shown]].t} <b key={shown} className="sv-net__count">{GROWTH[shown]}</b>
         </p>
-        <svg viewBox="0 0 200 80" aria-hidden="true">
-          <line x1="6" y1="76" x2="194" y2="76" />
-          <path d="M6 72 C 50 68, 80 58, 112 46 S 162 20, 194 8" pathLength="1" />
-          <circle cx="6" cy="72" r="2.6" />
-          <circle cx="76" cy="60" r="2.6" />
-          <circle cx="146" cy="30" r="2.6" />
-          <circle cx="194" cy="8" r="2.6" />
+        <svg viewBox="0 0 200 92" aria-hidden="true">
+          <line x1="6" y1="88" x2="194" y2="88" />
+          {/* legs already drawn stay; the newest leg draws itself in */}
+          {SEGS.map((d, j) => (j < shown ? <path key={`${loop}-${j}`} className={`sv-net__seg${j === shown - 1 && step < 4 ? ' is-new' : ''}`} d={d} pathLength="1" /> : null))}
+          {PTS.map((p, j) => (
+            // a point turns gold only once its leg has fully arrived
+            <g key={`${loop}-${j}`} className={`sv-net__pt${j < shown || (j === shown && step === 4) ? ' is-on' : ''}${j === shown && step < 4 ? ' is-cur' : ''}${j === 0 && shown === 0 ? ' is-first' : ''}`}>
+              <circle className="sv-net__halo" cx={p.x} cy={p.y} r="6" />
+              <circle cx={p.x} cy={p.y} r="2.6" />
+            </g>
+          ))}
         </svg>
       </div>
     </div>

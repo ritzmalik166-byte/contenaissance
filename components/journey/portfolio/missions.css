@@ -54,25 +54,28 @@
 }
 
 .ms-hero__copy {
-  top: 63%;
+  top: 71%;
 }
 .ms-hero__copy .m-kicker {
   margin-bottom: clamp(16px, 3vh, 28px);
 }
 .ms-hero__title {
-  font-size: clamp(56px, 8.2vw, 150px);
-  line-height: 0.98;
+  font-size: clamp(48px, 7vw, 132px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 .ms-accent {
   display: block;
-  margin-top: 0.06em;
-  font-size: 0.92em;
+  margin-top: 0.02em;
+  font-size: 1em;
   font-style: italic;
-  font-weight: 400;
+  font-weight: 300;
   color: var(--gold);
 }
 .ms-hero__copy .j-lead {
-  max-width: 46ch;
+  max-width: 48ch;
+  font-size: clamp(15px, 1.15vw, 19px);
   margin-top: clamp(16px, 3vh, 28px);
 }
 .ms-readout {
@@ -980,4 +983,66 @@ button.ms-tile__card {
 .gl-off .ms-finale__cta {
   transform: none;
   opacity: 1;
+}
+
+/* hero entrance: kicker, title lines and lead rise in one after another */
+.ms-hero__copy .m-kicker,
+.ms-hero__title,
+.ms-accent,
+.ms-hero__copy .j-lead {
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(8px);
+}
+.is-ready .ms-hero__copy .m-kicker,
+.is-ready .ms-hero__title,
+.is-ready .ms-accent,
+.is-ready .ms-hero__copy .j-lead {
+  animation: ms-rise 1.4s var(--ease) forwards;
+}
+.is-ready .ms-hero__copy .m-kicker { animation-delay: 0.5s; }
+.is-ready .ms-hero__title { animation-delay: 0.7s; }
+.is-ready .ms-accent { animation-delay: 1s; }
+.is-ready .ms-hero__copy .j-lead { animation-delay: 1.3s; }
+@keyframes ms-rise {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+/* the gold line shimmers across the accent once */
+.ms-accent {
+  background: linear-gradient(100deg, var(--gold) 40%, #fff1c9 50%, var(--gold) 60%) 200% 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.is-ready .ms-accent {
+  animation: ms-rise 1.4s var(--ease) 1s forwards, ms-sheen 2.4s var(--ease) 2.2s forwards;
+}
+@keyframes ms-sheen {
+  to { background-position: -50% 0; }
+}
+.ms-const {
+  color: rgba(243, 238, 228, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-hero__copy .m-kicker,
+  .ms-hero__title,
+  .ms-accent,
+  .ms-hero__copy .j-lead {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none !important;
+  }
+}
+.gl-off .ms-hero__copy .m-kicker,
+.gl-off .ms-hero__title,
+.gl-off .ms-accent,
+.gl-off .ms-hero__copy .j-lead {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }

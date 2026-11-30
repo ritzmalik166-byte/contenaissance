@@ -12,7 +12,7 @@
 }
 
 /* chapter lengths (scroll distance = height − 100vh) */
-.lp-hero { height: 230vh; }
+.lp-hero { height: 135vh; }
 .lp-finale { height: 220vh; }
 
 .lp-live {
@@ -126,7 +126,7 @@
 ===================================================== */
 .lp-brief {
   position: relative;
-  padding: 22vh 0 18vh;
+  padding: 10vh 0 18vh;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.45) 12%, rgba(0, 0, 0, 0.45) 88%, rgba(0, 0, 0, 0));
 }
 .lp-brief__head .m-kicker {
@@ -708,6 +708,15 @@
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.lp-map__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* night-mode the standard map so it sits in the dark page */
+  filter: invert(0.92) hue-rotate(180deg) saturate(0.7) brightness(0.9) contrast(0.95);
 }
 .lp-map__road {
   font: 400 11px var(--mono);

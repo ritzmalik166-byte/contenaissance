@@ -49,8 +49,7 @@ export function IntroChapter() {
           <div key={w.code} className="j-anchor sv-tag-anchor" data-anchor={`p-${i}`}>
             <button type="button" className="j-beat sv-tag" data-in="-1" data-out="0.32" onClick={() => goWorld(i)} data-cursor="VISIT" tabIndex={-1} aria-hidden="true">
               <i aria-hidden="true" />
-              <span>{w.code}</span>
-              <b>{w.title}</b>
+              <span>{w.code}</span> {w.title}
             </button>
           </div>
         ))}
@@ -200,7 +199,9 @@ export function ProcessChapter() {
               {process.title[1]}
             </h2>
           </div>
-          <p className="j-lead">{process.body}</p>
+          <div className="sv-process__aside">
+            <p className="j-lead">{process.body}</p>
+          </div>
         </header>
         <div className="j-beat sv-arc" data-in="0.02" data-out="9" data-progress>
           <svg className="sv-arc__svg" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">

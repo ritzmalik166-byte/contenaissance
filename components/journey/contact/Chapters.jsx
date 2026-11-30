@@ -1,9 +1,8 @@
 'use client';
 
-import BaseMap from './BaseMap';
 import Button from '../ui/Button';
 import { Kicker } from '../ui/Text';
-import { hero, coords, finale, site, BASE, directionsUrl } from '@/lib/journey/contact-data';
+import { hero, coords, finale, site, BASE, directionsUrl, mapEmbedUrl } from '@/lib/journey/contact-data';
 
 /* =====================================================
    The HTML layer of the contact journey (Chapter 04 · The
@@ -18,7 +17,7 @@ export function HeroChapter() {
   return (
     <section className="j-ch lp-hero" data-ch="hero" aria-labelledby="lp-title">
       <div className="j-stage">
-        <div className="j-beat j-left lp-hero__copy" data-in="-1" data-out="0.4">
+        <div className="j-beat j-left lp-hero__copy" data-in="-1" data-out="0.7" data-f="0.2">
           <Kicker>
             {hero.kicker[0]} <span className="ij-sep" aria-hidden="true" /> {hero.kicker[1]}
           </Kicker>
@@ -41,21 +40,11 @@ export function HeroChapter() {
         </div>
 
         <div className="j-anchor" data-anchor="sat">
-          <p className="j-beat lp-sat" data-in="-1" data-out="0.4" aria-hidden="true">
+          <p className="j-beat lp-sat" data-in="-1" data-out="0.7" data-f="0.2" aria-hidden="true">
             CT-SAT 01 <span>·</span> Signal acquired
           </p>
         </div>
 
-        <div className="j-beat j-center" data-in="0.46" data-out="0.76">
-          <p className="j-display j-display--lg">
-            Open a Channel.
-            <br />
-            We’re Listening.
-          </p>
-        </div>
-        <p className="j-beat j-center ij-transit" data-in="0.8" data-out="0.97" aria-hidden="true">
-          <span>Channel open</span> Mission brief
-        </p>
       </div>
     </section>
   );
@@ -79,13 +68,22 @@ export function CoordsChapter() {
         </header>
 
         <div className="lp-view" data-reveal>
-          <BaseMap label={BASE.label} />
+          <div className="lp-map">
+            <iframe
+              className="lp-map__frame"
+              src={mapEmbedUrl}
+              title={`Map: ${BASE.address}`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
           <div className="lp-card">
             <p className="ij-mono">
               Base <span>·</span> Noida, India
             </p>
             <h3>Contenaissance</h3>
-            <address>{site.address}</address>
+            <address>{BASE.address}</address>
             <a className="lp-card__go" href={directionsUrl} target="_blank" rel="noopener noreferrer" data-cursor="ROUTE">
               Get directions <span aria-hidden="true">→</span>
             </a>
