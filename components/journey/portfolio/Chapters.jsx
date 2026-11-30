@@ -66,12 +66,10 @@ export function HeroChapter() {
           Archive index · {pad2(missions.length)} missions logged
         </p>
 
-        <div className="j-beat j-center" data-in="0.44" data-out="0.72">
-          <p className="j-display j-display--lg">
-            Every Mission,
-            <br />a Star of its Own.
-          </p>
-        </div>
+        <header className="j-beat j-center ms-mission__intro" data-in="0.44" data-out="0.72">
+          <Kicker>01 / Mission highlights</Kicker>
+          <h2 className="j-display j-display--lg">Featured Missions.</h2>
+        </header>
         <p className="j-beat j-center ij-transit" data-in="0.76" data-out="0.97" aria-hidden="true">
           <span>Plotting course</span> Mission {featured[0].code}
         </p>
@@ -93,18 +91,12 @@ export function MissionChapter({ m, k }) {
   return (
     <section ref={ref} id={`mission-${m.code}`} className={`j-ch ms-mission ms-mission--${side}${on ? ' is-on' : ''}`} data-ch={`mission-${k}`} aria-labelledby={id}>
       <div className="j-stage">
-        {k === 0 && (
-          <header className="j-beat j-center ms-mission__intro" data-in="-1" data-out="0.07">
-            <Kicker>01 / Mission highlights</Kicker>
-            <h2 className="j-display j-display--lg">Featured Missions.</h2>
-          </header>
-        )}
-        <p className="j-beat ms-mission__kicker" data-in="0.06" data-out="0.96" aria-hidden="true">
+        <p className="j-beat ms-mission__kicker" data-in="0.24" data-out="0.96" aria-hidden="true">
           01 / Mission highlights <span>·</span> {pad2(k + 1)} / {pad2(featured.length)}
         </p>
 
         {/* the visual drifts on a slower parallax layer than the copy (--p from the engine) */}
-        <div className="j-beat ms-mission__media" data-in="0.06" data-out="0.97" data-f="0.12" data-progress>
+        <div className="j-beat ms-mission__media" data-in="0.2" data-out="0.97" data-f="0.1" data-progress>
           <div className="ms-shot">
             <span className="ms-shot__ghost" aria-hidden="true" />
             <Corners />
@@ -132,7 +124,7 @@ export function MissionChapter({ m, k }) {
           </div>
         </div>
 
-        <div className="j-beat ms-mission__copy" data-in="0.12" data-out="0.74" data-f="0.12" data-progress>
+        <div className="j-beat ms-mission__copy" data-in="0.3" data-out="0.8" data-f="0.08" data-progress>
           <p className="ms-mission__code">Mission {m.code}</p>
           <span className="ms-mission__num" aria-hidden="true">
             {pad2(k + 1)}

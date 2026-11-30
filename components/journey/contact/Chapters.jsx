@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+import BaseMap from './BaseMap';
 import Button from '../ui/Button';
 import { Kicker } from '../ui/Text';
 import { hero, coords, finale, site, BASE, directionsUrl, mapEmbedUrl } from '@/lib/journey/contact-data';
@@ -17,7 +19,7 @@ export function HeroChapter() {
   return (
     <section className="j-ch lp-hero" data-ch="hero" aria-labelledby="lp-title">
       <div className="j-stage">
-        <div className="j-beat j-left lp-hero__copy" data-in="-1" data-out="0.7" data-f="0.2">
+        <div className="j-beat j-left lp-hero__copy" data-in="-1" data-out="9">
           <Kicker>
             {hero.kicker[0]} <span className="ij-sep" aria-hidden="true" /> {hero.kicker[1]}
           </Kicker>
@@ -40,7 +42,7 @@ export function HeroChapter() {
         </div>
 
         <div className="j-anchor" data-anchor="sat">
-          <p className="j-beat lp-sat" data-in="-1" data-out="0.7" data-f="0.2" aria-hidden="true">
+          <p className="j-beat lp-sat" data-in="-1" data-out="0.9" data-f="0.25" aria-hidden="true">
             CT-SAT 01 <span>·</span> Signal acquired
           </p>
         </div>
@@ -52,6 +54,8 @@ export function HeroChapter() {
 
 /* 03 — FIND OUR BASE: a night map of the neighbourhood (ordinary flow) */
 export function CoordsChapter() {
+  // the drawn night map shows first; hovering (or tapping) reveals the real map
+  const [real, setReal] = useState(false);
   return (
     <section id="base" className="lp-coords" data-ch="coords" aria-labelledby="lp-coords-title">
       <div className="j-wrap">
@@ -67,8 +71,18 @@ export function CoordsChapter() {
           </p>
         </header>
 
-        <div className="lp-view" data-reveal>
-          <div className="lp-map">
+        <div
+          className="lp-view"
+          // a data attribute, not a class: the scroll reveal adds .is-in to this element
+          // and a className change from React would wipe it (hiding the whole map)
+          data-real={real ? 'true' : 'false'}
+          data-reveal
+          onPointerEnter={(e) => e.pointerType === 'mouse' && setReal(true)}
+          onPointerLeave={(e) => e.pointerType === 'mouse' && setReal(false)}
+          onClick={() => setReal(true)}
+        >
+          <BaseMap label={BASE.label} />
+          <div className="lp-map lp-map--real">
             <iframe
               className="lp-map__frame"
               src={mapEmbedUrl}

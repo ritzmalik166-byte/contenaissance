@@ -115,11 +115,26 @@ export default function Archive() {
           <p className="ij-mono" aria-hidden="true">
             {visible.length ? `+ ${visible[0].code} → ${visible[visible.length - 1].code}` : ''}
           </p>
-          {shown < list.length && (
-            <button type="button" className="ms-more" onClick={() => setShown((s) => s + MORE)} data-cursor="MORE">
-              Load more missions <span aria-hidden="true">+</span>
-            </button>
-          )}
+          <div className="ms-archive__btns">
+            {shown < list.length && (
+              <button type="button" className="ms-more" onClick={() => setShown((s) => s + MORE)} data-cursor="MORE">
+                Load more missions <span aria-hidden="true">+</span>
+              </button>
+            )}
+            {shown > PAGE && list.length > PAGE && (
+              <button
+                type="button"
+                className="ms-more"
+                onClick={() => {
+                  setShown(PAGE);
+                  document.getElementById('archive')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                data-cursor="LESS"
+              >
+                Show less <span aria-hidden="true">−</span>
+              </button>
+            )}
+          </div>
           <p className="ij-mono" aria-hidden="true">
             {String(visible.length).padStart(2, '0')} / {String(list.length).padStart(2, '0')} shown
           </p>

@@ -15,7 +15,7 @@ import './missions.css';
    mission (yours). Engine: lib/journey/portfolio-engine.js
 ===================================================== */
 const engine = (o) =>
-  import('@/lib/journey/portfolio-engine').then((m) => m.createPortfolioJourney({ ...o, constellations, missionCodes: featured.map((f) => f.code) }));
+  import('@/lib/journey/portfolio-engine').then((m) => m.createPortfolioJourney({ ...o, constellations, missionCodes: featured.map((f) => f.code), missionPosters: featured.map((f) => f.poster) }));
 
 export default function PortfolioJourney() {
   return (

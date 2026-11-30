@@ -7,9 +7,9 @@
 ===================================================== */
 
 /* chapter lengths (scroll distance = height − 100vh) */
-.ms-hero { height: 280vh; }
-.ms-mission { height: 240vh; }
-.ms-finale { height: 240vh; }
+.ms-hero { height: 190vh; }
+.ms-mission { height: 230vh; }
+.ms-finale { height: 190vh; }
 
 /* =====================================================
    01 · THE GUIDING STAR
@@ -854,18 +854,18 @@ button.ms-tile__card {
    MISSION EXIT: the copy leaves, the shot zooms out of frame
 ===================================================== */
 .ms-mission {
-  --e: clamp(0, calc((var(--p, 0) - 0.66) / 0.3), 1);
+  --e: clamp(0, calc((var(--p, 0) - 0.76) / 0.21), 1);
 }
 .ms-mission--media-left { --dir: -1; }
 .ms-mission--media-right { --dir: 1; }
 .ms-mission__media .ms-shot {
-  --e: clamp(0, calc((var(--p, 0) - 0.66) / 0.3), 1);
+  --e: clamp(0, calc((var(--p, 0) - 0.76) / 0.21), 1);
   transform: translate3d(calc(var(--e) * var(--dir, -1) * 14vw), calc((0.5 - var(--p, 0.5)) * 90px), 0) scale(calc(1 + var(--e) * var(--e) * 0.55));
   transform-origin: 50% 50%;
   filter: blur(calc(var(--e) * var(--e) * 6px));
 }
 .ms-mission__copy {
-  --e: clamp(0, calc((var(--p, 0) - 0.6) / 0.14), 1);
+  --e: clamp(0, calc((var(--p, 0) - 0.72) / 0.08), 1);
   filter: blur(calc(var(--e) * 8px));
 }
 .ms-mission__copy > * {
@@ -1045,4 +1045,17 @@ button.ms-tile__card {
   opacity: 1;
   transform: none;
   filter: none;
+}
+
+/* the gradient-clipped accent needs room below the baseline, or g / y are cut */
+.ms-accent {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.ms-archive__btns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
