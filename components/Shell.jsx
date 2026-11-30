@@ -5,8 +5,7 @@ import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import { gsap, ScrollTrigger, prefersReducedMotion } from '@/lib/user/gsap';
 import { announceReady } from '@/lib/user/ready';
-import Header from './Header';
-import Footer from './Footer';
+import { SiteNav, SiteFooter } from './journey/ui/SiteChrome';
 import Cursor from './Cursor';
 import VideoModal from './VideoModal';
 import PageTransition from './PageTransition';
@@ -64,9 +63,10 @@ export default function Shell({ children }) {
       <PageTransition />
       <Motion />
       {!immersive && <Cursor />}
-      {!immersive && <Header />}
+      {/* one nav + footer across the site: the journey ones (the immersive pages render their own) */}
+      {!immersive && <SiteNav />}
       <main>{children}</main>
-      {!immersive && <Footer />}
+      {!immersive && <SiteFooter />}
       <VideoModal />
     </>
   );

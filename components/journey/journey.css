@@ -2748,3 +2748,13 @@ html:has(.journey) .floating-contact {
   color: #0b0905;
   box-shadow: 0 10px 40px rgba(233, 185, 73, 0.28);
 }
+
+/* the journey nav / footer on ordinary pages (components/journey/ui/SiteChrome) */
+.site-chrome--nav {
+  position: static;
+  overflow: visible;
+  background: none;
+}
+.site-chrome--footer {
+  overflow: hidden;
+}

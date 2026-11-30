@@ -86,17 +86,19 @@ export function MissionChapter({ m, k }) {
   const [hover, setHover] = useState(false);
   const on = step >= 1;
   const side = k % 2 === 0 ? 'media-left' : 'media-right';
+  // the last mission does not fly out: it stays and scrolls away as the archive rises
+  const last = k === featured.length - 1;
   const id = `ms-m${k}`;
   const play = () => openVideo(m.full, m.poster);
   return (
-    <section ref={ref} id={`mission-${m.code}`} className={`j-ch ms-mission ms-mission--${side}${on ? ' is-on' : ''}`} data-ch={`mission-${k}`} aria-labelledby={id}>
+    <section ref={ref} id={`mission-${m.code}`} className={`j-ch ms-mission ms-mission--${side}${on ? ' is-on' : ''}${last ? ' ms-mission--last' : ''}`} data-ch={`mission-${k}`} aria-labelledby={id}>
       <div className="j-stage">
-        <p className="j-beat ms-mission__kicker" data-in="0.24" data-out="0.96" aria-hidden="true">
+        <p className="j-beat ms-mission__kicker" data-in="0.24" data-out={last ? 9 : 0.96} aria-hidden="true">
           01 / Mission highlights <span>·</span> {pad2(k + 1)} / {pad2(featured.length)}
         </p>
 
         {/* the visual drifts on a slower parallax layer than the copy (--p from the engine) */}
-        <div className="j-beat ms-mission__media" data-in="0.2" data-out="0.97" data-f="0.1" data-progress>
+        <div className="j-beat ms-mission__media" data-in="0.2" data-out={last ? 9 : 0.97} data-f="0.1" data-progress>
           <div className="ms-shot">
             <span className="ms-shot__ghost" aria-hidden="true" />
             <Corners />
@@ -124,7 +126,7 @@ export function MissionChapter({ m, k }) {
           </div>
         </div>
 
-        <div className="j-beat ms-mission__copy" data-in="0.3" data-out="0.8" data-f="0.08" data-progress>
+        <div className="j-beat ms-mission__copy" data-in="0.3" data-out={last ? 9 : 0.8} data-f="0.08" data-progress>
           <p className="ms-mission__code">Mission {m.code}</p>
           <span className="ms-mission__num" aria-hidden="true">
             {pad2(k + 1)}

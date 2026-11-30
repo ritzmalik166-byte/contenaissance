@@ -1059,3 +1059,11 @@ button.ms-tile__card {
   justify-content: center;
   gap: 12px;
 }
+
+/* the last mission keeps its video and copy (no exit zoom / blur) and is shorter,
+   so the archive slides up right behind it with no empty screen in between */
+.ms-mission--last { height: 190vh; }
+.ms-mission--last .ms-mission__media .ms-shot,
+.ms-mission--last .ms-mission__copy {
+  --e: 0 !important;
+}

@@ -114,10 +114,10 @@ const localBusinessSchema = {
   address: {
     "@type": "PostalAddress",
     streetAddress:
-      "Unit No. 404, 4th Floor, Corporate Park Tower A1, Sector 142",
+      "7th Floor, Ritz Media World, Tower A2, Corporate Park, Plot No. 7A/1, Sector 142",
     addressLocality: "Noida",
     addressRegion: "Uttar Pradesh",
-    postalCode: "201305",
+    postalCode: "201304",
     addressCountry: "IN",
   },
 };
