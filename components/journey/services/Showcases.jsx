@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { openVideo } from '@/components/VideoModal';
 import { media } from '@/lib/journey/services-data';
 import LiveVideo from '../ui/LiveVideo';
+import { openImage } from '../ui/ImageModal';
 
 /* =====================================================
    One small "proof" object per world, sitting between the
@@ -128,7 +129,7 @@ function CampaignShow({ live }) {
         </ol>
       </div>
       {/* every variant stays mounted; the current one cross-fades in */}
-      <figure className="sv-camp__lead">
+      <figure className="sv-camp__lead sv-zoomable" onClick={(e) => !e.target.closest('button') && openImage(C[lead], `Campaign variant ${ABC[lead]}`)} data-cursor="VIEW">
         {C.map((src, i) => (
           <img key={src} className={i === lead ? 'is-cur' : ''} src={src} alt="" loading="lazy" decoding="async" />
         ))}
@@ -150,7 +151,7 @@ function CampaignShow({ live }) {
           </button>
         </div>
       </figure>
-      <figure className="sv-camp__alt">
+      <figure className="sv-camp__alt sv-zoomable" onClick={() => openImage(C[alt], `Campaign variant ${ABC[alt]}`)} data-cursor="VIEW">
         {C.map((src, i) => (
           <img key={src} className={i === alt ? 'is-cur' : ''} src={src} alt="" loading="lazy" decoding="async" />
         ))}
@@ -332,7 +333,7 @@ function RingLayer({ side, live }) {
               const m = R[i % R.length];
               if (side === 'back') {
                 return (
-                  <span key={i} className="sv-r3__seg sv-r3__seg--back" style={{ '--i': i }} aria-hidden="true">
+                  <span key={i} className="sv-r3__seg sv-r3__seg--back" data-k={i} style={{ '--i': i, '--d': i <= RING_N / 2 ? i : i - RING_N }} aria-hidden="true">
                     <span className="sv-r3__face sv-r3__face--in">
                       <img src={m.poster} alt="" loading="lazy" decoding="async" />
                     </span>
@@ -340,7 +341,7 @@ function RingLayer({ side, live }) {
                 );
               }
               return (
-                <button key={i} type="button" className="sv-r3__seg" style={{ '--i': i }} onClick={() => openVideo(m.full, m.poster)} data-cursor="PLAY" aria-label={`Play film ${(i % R.length) + 1}`} tabIndex={i < R.length ? 0 : -1}>
+                <button key={i} type="button" className="sv-r3__seg" data-k={i} style={{ '--i': i, '--d': i <= RING_N / 2 ? i : i - RING_N }} onClick={() => openVideo(m.full, m.poster)} data-cursor="PLAY" aria-label={`Play film ${(i % R.length) + 1}`} tabIndex={i < R.length ? 0 : -1}>
                   <span className="sv-r3__face sv-r3__face--out">
                     <span className="sv-r3__pic">
                       <img src={m.poster} alt="" loading="lazy" decoding="async" />
@@ -365,8 +366,67 @@ function RingLayer({ side, live }) {
    It spins slowly and turns further with the scroll (--p). Click a frame */
 export function FilmRing({ live }) {
   const t = useTicker(live, 1000, 24);
+  const root = useRef(null);
+  const [formed, setFormed] = useState(false);
+
+  /* entrance: the cards come in one behind another along the ring's front tangent
+     (a straight line from beyond the right edge of the screen), and each one turns
+     onto the elliptical orbit as it reaches the front of the planet — so the first
+     cards are already curving round Mars while the last are still sliding in.
+     Card k travels ψ = h − k·step along the path: ψ < 0 is the straight entry
+     line (x = −ψ·R in front of the planet), ψ ≥ 0 is the orbit (rotateY(−ψ)).
+     At the end every card lands exactly on its ring slot (rotateY(k·step)) and
+     the CSS ring takes over (spin, scroll turn). */
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return undefined;
+    const segs = [...el.querySelectorAll('.sv-r3__seg')];
+    if (!live) {
+      setFormed(false);
+      return undefined;
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      setFormed(true);
+      return undefined;
+    }
+    const anchor = el.closest('[data-anchor]');
+    const r = parseFloat(getComputedStyle(anchor || el).getPropertyValue('--r')) || 300;
+    const R = r * 1.34; // same as --R in the CSS
+    const step = (Math.PI * 2) / RING_N;
+    const end = RING_N * step; // card k ends at ψ = (N − k)·step ≡ its slot k·step
+    const start = -(window.innerWidth * 0.9) / R; // card 0 starts beyond the right edge
+    const D = 3600;
+    const ease = (x) => 1 - Math.pow(1 - x, 3);
+    const place = (h) => {
+      for (const sg of segs) {
+        const k = Number(sg.dataset.k);
+        const psi = h - k * step;
+        sg.style.transform =
+          psi < 0
+            ? `translate(-50%, -50%) translate3d(${(-psi * R).toFixed(1)}px, 0, ${R.toFixed(1)}px)`
+            : `translate(-50%, -50%) rotateY(${(-psi).toFixed(4)}rad) translateZ(${R.toFixed(1)}px)`;
+      }
+    };
+    setFormed(false);
+    place(start);
+    let raf = 0;
+    const t0 = performance.now() + 150;
+    const tick = (now) => {
+      const x = Math.min(1, Math.max(0, (now - t0) / D));
+      place(start + (end - start) * ease(x));
+      if (x < 1) raf = requestAnimationFrame(tick);
+      else {
+        for (const sg of segs) sg.style.transform = '';
+        setFormed(true);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [live]);
+
   return (
-    <div className="sv-r3">
+    <div ref={root} className={`sv-r3${formed ? ' is-formed' : ''}`}>
       <p className="sv-r3__meta ij-mono" aria-hidden="true">
         <i className="sv-rec" /> REC <span>{tc(t)}</span>
         <span>2.39 : 1</span>

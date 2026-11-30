@@ -10,10 +10,10 @@
 }
 
 /* chapter lengths (scroll distance = height − 100vh) */
-.sv-intro { height: 320vh; }
-.sv-world { height: 280vh; }
-.sv-process { height: 300vh; }
-.sv-finale { height: 220vh; }
+.sv-intro { height: 170vh; }
+.sv-world { height: 160vh; }
+.sv-process { height: 200vh; }
+.sv-finale { height: 120vh; }
 
 /* =====================================================
    01 · THE UNIVERSE
@@ -38,11 +38,14 @@
 }
 .sv-hero__title {
   margin: 0;
-  font-size: clamp(48px, 6.5vw, 124px);
+  /* three lines exactly (one per title part), a little smaller */
+  font-size: clamp(38px, 4.5vw, 86px);
+  white-space: nowrap;
   line-height: 0.98;
 }
 .sv-hero__sub {
-  max-width: 40ch;
+  /* wide enough for the intro to sit in about three lines */
+  max-width: min(66ch, 42vw);
   margin-top: clamp(20px, 3.4vh, 34px);
 }
 .sv-hero__cta {
@@ -458,7 +461,7 @@ button.sv-film__frame:hover .sv-play {
 }
 .sv-phone__screen {
   position: relative;
-  aspect-ratio: 9 / 18.5;
+  aspect-ratio: 9 / 19.5; /* a real phone's proportions */
   overflow: hidden;
   border: 5px solid #121214;
   border-radius: 28px;
@@ -466,23 +469,24 @@ button.sv-film__frame:hover .sv-play {
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 .sv-phone--0 {
-  top: 44%;
-  left: 0;
-  width: 37%;
+  /* tucked against the middle phone's edge: no gap between them */
+  top: 22%;
+  left: 5%;
+  width: 31%;
   z-index: 2;
 }
 .sv-phone--0 .sv-phone__screen {
-  aspect-ratio: 4 / 5.6;
+  aspect-ratio: 9 / 19.5;
 }
 .sv-phone--1 {
   top: 0;
   left: 33%;
-  width: 37%;
+  width: 33%;
 }
 .sv-phone--2 {
-  top: 50%;
-  left: 59%;
-  width: 31%;
+  top: 36%;
+  left: 63%;
+  width: 29%;
   z-index: 2;
 }
 .sv-show:hover .sv-phone--0 {
@@ -599,7 +603,8 @@ button.sv-phone__screen {
 }
 .sv-phones__drop {
   position: absolute;
-  top: 22%;
+  /* above the left phone (which starts at 22%), not on its screen */
+  top: calc(22% - 64px);
   left: 4%;
   z-index: 3;
   animation: sv-float 5s ease-in-out infinite;
@@ -821,7 +826,7 @@ button.sv-phone__screen {
 }
 .sv-gen__stage {
   position: relative;
-  aspect-ratio: 100 / 68;
+  aspect-ratio: 100 / 63;
 }
 .sv-gen__card {
   position: absolute;
@@ -896,7 +901,7 @@ button.sv-phone__screen {
 .sv-gen__pipe {
   display: flex;
   gap: 44px;
-  margin: clamp(26px, 4vh, 40px) 0 0;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -2096,8 +2101,8 @@ button.sv-phone__screen {
 }
 .sv-r3__spin {
   transform-style: preserve-3d;
-  animation: sv-r3-spin 90s linear infinite;
 }
+
 .sv-world:not(.is-live) .sv-r3__spin,
 .sv-r3:hover .sv-r3__spin {
   animation-play-state: paused;
@@ -2107,6 +2112,7 @@ button.sv-phone__screen {
 }
 .sv-r3__band {
   transform-style: preserve-3d;
+  /* the scroll turn only applies once the strip has become a ring */
   transform: rotateY(calc((var(--p, 0.5) - 0.5) * -70deg));
   transition: transform 0.25s linear;
 }
@@ -2237,4 +2243,188 @@ button.sv-phone__screen {
   .sv-r3__spin {
     animation: none;
   }
+}
+
+/* "Six Worlds. One Creative Universe." on the empty left, clear of the galaxy */
+.sv-interlude {
+  top: 50%;
+  left: var(--pad);
+  max-width: min(46vw, 820px);
+  translate: 0 -50%;
+}
+@media (max-width: 760px) {
+  .sv-interlude {
+    top: auto;
+    right: var(--pad);
+    bottom: 14vh;
+    max-width: none;
+    translate: none;
+  }
+}
+
+/* 2: the hero CTA is a touch smaller and the copy sits a little higher,
+   so the HUD below never runs under the button */
+.sv-hero {
+  /* centred in the space below the nav, never touching it */
+  top: calc(50% + 34px);
+  translate: 0 -50%;
+}
+.journey .sv-hero__cta .m-btn {
+  padding: 16px 26px;
+  font-size: 11px;
+}
+.sv-hero__cta {
+  margin-bottom: 40px;
+}
+@media (max-width: 760px) {
+  .sv-hero {
+    top: auto;
+    translate: none;
+  }
+  .sv-hero__cta {
+    margin-bottom: 0;
+  }
+}
+
+/* campaign cards: clearly clickable — lift, zoom and a "view" hint on hover */
+.sv-camp .sv-zoomable {
+  cursor: zoom-in;
+  pointer-events: auto;
+  transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), border-color 0.4s;
+}
+.sv-camp .sv-zoomable:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(233, 185, 73, 0.4);
+}
+.sv-camp .sv-zoomable:hover img.is-cur {
+  transform: scale(1.05);
+}
+.sv-camp .sv-zoomable::after {
+  content: 'View ⤢';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--ink);
+  font: 500 10px/1 var(--font-body);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.sv-camp .sv-zoomable:hover::after {
+  opacity: 1;
+}
+
+/* service rail: 01–06 down the right edge; click to jump to that world */
+.sv-rail {
+  top: 50%;
+  right: 18px;
+  display: grid;
+  gap: 6px;
+  translate: 0 -50%;
+  pointer-events: auto;
+}
+.sv-rail button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.sv-rail button::after {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s var(--ease);
+}
+.sv-rail em {
+  position: absolute;
+  right: calc(100% + 6px);
+  font-style: normal;
+  white-space: nowrap;
+  text-transform: uppercase;
+  opacity: 0;
+  translate: 6px 0;
+  transition: opacity 0.3s, translate 0.3s var(--ease);
+  pointer-events: none;
+}
+.sv-rail button:hover,
+.sv-rail button.is-cur {
+  color: var(--gold);
+}
+.sv-rail button:hover::after,
+.sv-rail button.is-cur::after {
+  width: 26px;
+}
+.sv-rail button:hover em {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (max-width: 760px) {
+  .sv-rail {
+    display: none;
+  }
+}
+
+.sv-hero {
+  max-width: min(980px, 56vw);
+}
+@media (max-width: 760px) {
+  .sv-hero__title {
+    white-space: normal;
+  }
+  .sv-hero__sub {
+    max-width: none;
+  }
+}
+
+/* captions under the showcases (e.g. "Grid 8 · Type scale 1.25 · 4 core colours"):
+   brighter, slightly larger and lifted off the background so they read clearly */
+.sv-id__note,
+.sv-gen__note,
+.sv-film__meta {
+  color: rgba(243, 238, 228, 0.82) !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.2em !important;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+/* the "05 / 06" counter sat under the floating WhatsApp / call buttons; the
+   service rail on the right already shows where you are, so it is retired */
+.sv-count {
+  display: none;
+}
+
+/* the entrance is driven per card in JS (FilmRing): the ring itself no longer
+   slides or bends; it simply fades in while its cards travel into place */
+.sv-r3,
+.sv-world.is-on .sv-r3 {
+  transform: none;
+}
+.sv-r3 {
+  transition: opacity 0.6s ease;
+}
+/* scroll turn and slow spin start once the ring has formed */
+.sv-r3:not(.is-formed) .sv-r3__band {
+  transform: none;
+}
+.sv-r3:not(.is-formed) .sv-r3__spin {
+  animation: none !important;
+}
+.sv-world.is-on .sv-r3.is-formed .sv-r3__spin {
+  animation: sv-r3-spin 90s linear infinite;
 }

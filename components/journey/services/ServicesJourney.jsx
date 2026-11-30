@@ -23,7 +23,7 @@ export default function ServicesJourney() {
       engine={engine}
       readyEvent="services:ready"
       skip={{ href: '#worlds', label: 'Skip to services' }}
-      hud={{ chapter: '02', name: 'Creative galaxy', phase: '6 worlds · 1 universe' }}
+      hud={{ chapter: '01', name: 'Creative galaxy', phase: '6 worlds · 1 universe' }}
     >
       <IntroChapter />
       <div id="worlds">

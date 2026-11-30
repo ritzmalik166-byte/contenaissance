@@ -5,6 +5,7 @@ import { isTouch, prefersReducedMotion } from '@/lib/user/gsap';
 import { useReveal } from '../hooks';
 import Navigation from './Navigation';
 import Cursor from './Cursor';
+import ImageModal from './ImageModal';
 import { Footer } from '../Closing';
 import '../journey.css';
 
@@ -77,6 +78,7 @@ export default function InnerJourney({ className = '', engine, readyEvent, skip,
       </aside>
       <main className="j-main">{children}</main>
       <Footer />
+      <ImageModal />
     </div>
   );
 }

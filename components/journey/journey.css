@@ -2784,3 +2784,54 @@ html:has(.journey) .floating-contact {
     letter-spacing: 0.2em;
   }
 }
+
+/* a HUD with no chapter number (e.g. the services overview) drops the empty line */
+.j-hud__text b:empty {
+  display: none;
+}
+
+/* full-screen image viewer (components/journey/ui/ImageModal) */
+.j-imgmodal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 5vh 5vw;
+  background: rgba(0, 0, 0, 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: zoom-out;
+  animation: j-imgmodal-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.j-imgmodal img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 6px;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7);
+  cursor: default;
+  animation: j-imgmodal-img 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.j-imgmodal__close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(243, 238, 228, 0.35);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: #f3eee4;
+  font-size: 16px;
+  cursor: pointer;
+}
+.j-imgmodal__close:hover {
+  border-color: #e9b949;
+  color: #e9b949;
+}
+@keyframes j-imgmodal-in {
+  from { opacity: 0; }
+}
+@keyframes j-imgmodal-img {
+  from { opacity: 0; transform: scale(0.94); }
+}

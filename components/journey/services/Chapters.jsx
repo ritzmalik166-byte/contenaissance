@@ -54,7 +54,7 @@ export function IntroChapter() {
           </div>
         ))}
 
-        <div className="j-beat j-center" data-in="0.4" data-out="0.66">
+        <div className="j-beat sv-interlude" data-in="0.4" data-out="0.66">
           <p className="j-display j-display--lg">
             Six Worlds.
             <br />
@@ -157,7 +157,7 @@ export function WorldChapter({ w }) {
               );
             })}
           </ul>
-          <Link href={w.href} className="ij-explore sv-r" style={{ '--i': 8 }} data-cursor="EXPLORE">
+          <Link href="/contact" className="ij-explore sv-r" style={{ '--i': 8 }} data-cursor="EXPLORE">
             Explore service <span aria-hidden="true">→</span>
           </Link>
         </div>
@@ -183,6 +183,16 @@ export function WorldChapter({ w }) {
         <p className="j-beat sv-count" data-in="0.1" data-out="0.96" aria-hidden="true">
           <b>{w.code}</b> / {pad2(worlds.length)}
         </p>
+
+        {/* jump straight to any service, no scrolling through the others */}
+        <nav className="j-beat sv-rail" data-in="0.1" data-out="0.96" aria-label="Jump to a service">
+          {worlds.map((x, j) => (
+            <button key={x.code} type="button" className={j === w.index ? 'is-cur' : ''} onClick={() => goWorld(j)} aria-current={j === w.index ? 'true' : undefined} data-cursor="GO">
+              <span>{x.code}</span>
+              <em>{x.title}</em>
+            </button>
+          ))}
+        </nav>
       </div>
     </section>
   );
@@ -247,7 +257,7 @@ export function FinaleChapter() {
   return (
     <section id="start" className="j-ch sv-finale" data-ch="finale" aria-labelledby="sv-finale-title">
       <div className="j-stage">
-        <div className="j-beat j-center sv-finale__inner" data-in="0.22" data-out="9">
+        <div className="j-beat j-center sv-finale__inner" data-in="-1" data-out="9">
           <Kicker>{finale.kicker}</Kicker>
           <h2 id="sv-finale-title" className="j-display j-display--lg">
             {finale.title}
