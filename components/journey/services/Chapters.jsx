@@ -49,7 +49,8 @@ export function IntroChapter() {
           <div key={w.code} className="j-anchor sv-tag-anchor" data-anchor={`p-${i}`}>
             <button type="button" className="j-beat sv-tag" data-in="-1" data-out="0.32" onClick={() => goWorld(i)} data-cursor="VISIT" tabIndex={-1} aria-hidden="true">
               <i aria-hidden="true" />
-              <span>{w.code}</span> {w.title}
+              <span>{w.code}</span>
+              <b>{w.title}</b>
             </button>
           </div>
         ))}
@@ -79,6 +80,23 @@ export function WorldChapter({ w }) {
   const side = w.index % 2 === 0 ? 'left' : 'right'; // side of the copy; the world sits opposite
   const hover = (v) => () => window.dispatchEvent(new CustomEvent('sv:hover', { detail: v ? w.index : -1 }));
   const id = `sv-w${w.code}`;
+  // hover: the showcase tilts toward the pointer and a soft glare follows it
+  const tilt = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.currentTarget.querySelector('.sv-tilt__in');
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    el.style.setProperty('--ry', `${((x - 0.5) * 9).toFixed(2)}deg`);
+    el.style.setProperty('--rx', `${((0.5 - y) * 7).toFixed(2)}deg`);
+    el.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+    el.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+  };
+  const untilt = (e) => {
+    const el = e.currentTarget.querySelector('.sv-tilt__in');
+    el.style.setProperty('--rx', '0deg');
+    el.style.setProperty('--ry', '0deg');
+  };
   return (
     <section
       id={`world-${w.code}`}
@@ -94,7 +112,7 @@ export function WorldChapter({ w }) {
           <span>Approaching</span> Planet {w.code} · {w.planet}
         </p>
 
-        <div className="j-beat sv-panel" data-in="0.1" data-out="0.96">
+        <div className="j-beat sv-panel" data-in="0.1" data-out="0.96" data-progress>
           <span className="sv-numeral" aria-hidden="true">
             {w.code}
           </span>
@@ -145,8 +163,13 @@ export function WorldChapter({ w }) {
           </Link>
         </div>
 
-        <div className="j-beat sv-show" data-in="0.15" data-out="0.95" onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
-          <Showcase kind={w.show} live={active && on} />
+        <div className="j-beat sv-show" data-in="0.15" data-out="0.95" data-progress onPointerEnter={hover(true)} onPointerLeave={(e) => (hover(false)(), untilt(e))} onPointerMove={tilt}>
+          <div className="sv-tilt">
+            <div className="sv-tilt__in">
+              <Showcase kind={w.show} live={active && on} />
+              <span className="sv-tilt__glare" aria-hidden="true" />
+            </div>
+          </div>
         </div>
 
         <p className="j-beat sv-count" data-in="0.1" data-out="0.96" aria-hidden="true">

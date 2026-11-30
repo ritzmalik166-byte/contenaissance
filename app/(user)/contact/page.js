@@ -1,5 +1,5 @@
-import PageHero from '@/components/PageHero';
-import ContactForm from '@/components/contact/ContactForm';
+import ContactJourney from '@/components/journey/contact/ContactJourney';
+import { site } from '@/lib/journey/contact-data';
 
 export const metadata = {
   title: "Contact Contenaissance | Start Your Creative Project",
@@ -13,15 +13,27 @@ export const metadata = {
   },
 };
 
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Contenaissance",
+  url: "https://www.contenaissance.com/contact",
+  mainEntity: {
+    "@type": "Organization",
+    name: "Contenaissance",
+    url: "https://www.contenaissance.com/",
+    email: site.email,
+    telephone: site.phone,
+    address: site.address,
+    contactPoint: { "@type": "ContactPoint", telephone: site.phone, email: site.email, contactType: "customer service", areaServed: "IN" },
+  },
+};
+
 export default function ContactPage() {
   return (
     <>
-      {/* <PageHero
-        kicker="Get in Touch"
-        lines={['Let’s Build', 'Together']}
-        text="Tell us about your project — we respond within 24 hours. Let's create something extraordinary."
-      /> */}
-      <ContactForm />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }} />
+      <ContactJourney />
     </>
   );
 }

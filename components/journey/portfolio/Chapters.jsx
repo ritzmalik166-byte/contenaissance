@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { openVideo } from '@/components/VideoModal';
 import { useJStep, useJActive } from '../hooks';
 import Button from '../ui/Button';
@@ -104,7 +104,7 @@ export function MissionChapter({ m, k }) {
         </p>
 
         {/* the visual drifts on a slower parallax layer than the copy (--p from the engine) */}
-        <div className="j-beat ms-mission__media" data-in="0.06" data-out="0.96" data-f="0.08" data-progress>
+        <div className="j-beat ms-mission__media" data-in="0.06" data-out="0.97" data-f="0.12" data-progress>
           <div className="ms-shot">
             <span className="ms-shot__ghost" aria-hidden="true" />
             <Corners />
@@ -132,7 +132,7 @@ export function MissionChapter({ m, k }) {
           </div>
         </div>
 
-        <div className="j-beat ms-mission__copy" data-in="0.12" data-out="0.96" data-progress>
+        <div className="j-beat ms-mission__copy" data-in="0.12" data-out="0.74" data-f="0.12" data-progress>
           <p className="ms-mission__code">Mission {m.code}</p>
           <span className="ms-mission__num" aria-hidden="true">
             {pad2(k + 1)}
@@ -152,16 +152,41 @@ export function MissionChapter({ m, k }) {
 }
 
 /* 06 — THE NEXT MISSION: a launch beam rises */
+const COUNT = ['T-03', 'T-02', 'T-01', 'Lift-off'];
 export function FinaleChapter() {
+  const ref = useRef(null);
+  const active = useJActive(ref);
+  const [t, setT] = useState(0);
+  // a countdown runs each time the launch comes into view
+  useEffect(() => {
+    if (!active) return setT(0);
+    const id = setInterval(() => setT((x) => Math.min(x + 1, COUNT.length - 1)), 900);
+    return () => clearInterval(id);
+  }, [active]);
+  const [code, status] = finale.kicker.split(' · ');
+  const launched = t === COUNT.length - 1;
+  const words = (line, o) =>
+    line.split(' ').map((w, i) => (
+      <span key={i} className="ms-word">
+        <span style={{ '--d': `${(o + i) * 0.08}s` }}>{w}</span>{' '}
+      </span>
+    ));
   return (
-    <section id="launch" className="j-ch ms-finale" data-ch="finale" aria-labelledby="ms-finale-title">
+    <section ref={ref} id="launch" className={`j-ch ms-finale${active ? ' is-live' : ''}${launched ? ' is-launched' : ''}`} data-ch="finale" aria-labelledby="ms-finale-title">
       <div className="j-stage">
         <div className="j-beat j-center ms-finale__inner" data-in="0.3" data-out="9">
-          <Kicker>{finale.kicker}</Kicker>
-          <h2 id="ms-finale-title" className="j-display j-display--lg">
-            {finale.title[0]}
+          <p className="ms-countdown ij-mono" aria-hidden="true">
+            <i className="ms-countdown__dot" />
+            {code} <span>·</span> {launched ? 'Launch window open' : status}
+            <b key={t} className="ms-countdown__t">
+              {COUNT[t]}
+            </b>
+          </p>
+          <span className="sr-only">{finale.kicker}</span>
+          <h2 id="ms-finale-title" className="j-display j-display--lg ms-finale__title">
+            {words(finale.title[0], 0)}
             <br />
-            {finale.title[1]}
+            {words(finale.title[1], finale.title[0].split(' ').length)}
           </h2>
           <div className="ms-finale__cta">
             <Button href={finale.href} cursor="LAUNCH">

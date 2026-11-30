@@ -1,0 +1,972 @@
+/* =====================================================
+   CONTENAISSANCE CONTACT — Chapter 04 · The Launchpad.
+   Builds on journey.css (tokens, stages, beats, nav, HUD,
+   footer, shared ij- pieces). Scoped to .lp, prefixed lp-
+   (the legacy contact form owns .contact / .form / .field).
+   Only transform / opacity animate.
+===================================================== */
+
+.lp {
+  --ok: #6ee7a8;
+  --bad: #ff8a80;
+}
+
+/* chapter lengths (scroll distance = height − 100vh) */
+.lp-hero { height: 230vh; }
+.lp-finale { height: 220vh; }
+
+.lp-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink-2) !important;
+}
+.lp-live i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+  animation: j-blink 2.4s ease-in-out infinite;
+}
+
+/* =====================================================
+   01 · IN ORBIT
+===================================================== */
+.lp-hero__copy {
+  max-width: min(980px, 64vw);
+  translate: 0 -54%;
+}
+.lp-hero__copy .m-kicker {
+  margin-bottom: clamp(18px, 3vh, 30px);
+}
+.lp-hero__title {
+  font-size: clamp(44px, 5.1vw, 98px);
+  line-height: 1.02;
+}
+.lp-hero__copy .j-lead {
+  max-width: 40ch;
+  margin-top: clamp(18px, 3vh, 30px);
+}
+.lp-hero__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: clamp(24px, 4vh, 40px);
+}
+.lp-down svg {
+  transform: rotate(90deg);
+}
+.lp-down:hover svg {
+  transform: rotate(90deg) translateX(3px);
+}
+/* the satellite's label, pinned by the engine */
+.lp-sat {
+  top: 0;
+  left: 0;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-3);
+  translate: 14px -50%;
+}
+.lp-sat span {
+  margin: 0 6px;
+  opacity: 0.6;
+}
+.lp-hero__row .m-btn {
+  box-shadow: 0 0 40px rgba(233, 185, 73, 0.3);
+}
+
+/* label pinned to the beacon (engine places the anchor) */
+.lp-pin {
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+  text-shadow: 0 1px 10px #000;
+  translate: 16px -50%;
+}
+.lp-pin::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--gold);
+}
+.lp-pin span {
+  color: var(--gold);
+}
+.lp-pin--base {
+  padding: 9px 16px 9px 12px;
+  border: 1px solid var(--line-gold);
+  border-radius: 999px;
+  background: rgba(6, 6, 8, 0.66);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  translate: 22px -50%;
+}
+.lp-pin--base::before {
+  width: 14px;
+}
+
+/* =====================================================
+   02 · THE MISSION BRIEF (ordinary flow)
+===================================================== */
+.lp-brief {
+  position: relative;
+  padding: 22vh 0 18vh;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.45) 12%, rgba(0, 0, 0, 0.45) 88%, rgba(0, 0, 0, 0));
+}
+.lp-brief__head .m-kicker {
+  margin-bottom: 18px;
+}
+.lp-brief__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: clamp(32px, 4vw, 72px);
+  margin-top: clamp(36px, 6vh, 56px);
+}
+
+.lp-form {
+  position: relative;
+  padding: clamp(22px, 2.6vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(16, 16, 20, 0.88), rgba(6, 6, 9, 0.8));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+.lp-form__corners i {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 0 solid var(--gold);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.lp-form__corners i:nth-child(1) { top: -12px; left: -12px; border-width: 1px 0 0 1px; }
+.lp-form__corners i:nth-child(2) { top: -12px; right: -12px; border-width: 1px 1px 0 0; }
+.lp-form__corners i:nth-child(3) { bottom: -12px; left: -12px; border-width: 0 0 1px 1px; }
+.lp-form__corners i:nth-child(4) { right: -12px; bottom: -12px; border-width: 0 1px 1px 0; }
+.lp-form__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.lp-form__bar span {
+  margin: 0 8px;
+  opacity: 0.5;
+}
+
+.lp-form__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 18px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lp-form__fields:disabled {
+  opacity: 0.75;
+}
+.lp-field {
+  position: relative;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.025);
+  transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+}
+.lp-field--wide {
+  grid-column: 1 / -1;
+}
+.lp-field label {
+  display: block;
+  margin-bottom: 8px;
+  font: 500 10.5px/1 var(--font-body);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color 0.3s;
+}
+.lp-field label span {
+  color: var(--gold);
+}
+.lp-field label em {
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  opacity: 0.8;
+}
+.lp-field input,
+.lp-field select,
+.lp-field textarea {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: 400 15.5px/1.45 var(--font-body);
+}
+.lp-field input::placeholder,
+.lp-field textarea::placeholder {
+  color: rgba(243, 238, 228, 0.3);
+}
+.lp-field select {
+  padding-right: 22px;
+  appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23e9b949' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 2px center;
+  cursor: pointer;
+}
+.lp-field select:invalid,
+.lp-field select option[value=''] {
+  color: rgba(243, 238, 228, 0.45);
+}
+.lp-field option {
+  background: #111114;
+  color: var(--ink);
+}
+.lp-field textarea {
+  min-height: 96px;
+  padding-bottom: 18px;
+  resize: vertical;
+}
+.lp-field:focus-within {
+  border-color: var(--gold);
+  background: rgba(233, 185, 73, 0.06);
+  box-shadow: 0 0 0 3px rgba(233, 185, 73, 0.08);
+}
+.lp-field:focus-within label {
+  color: var(--gold);
+}
+.lp-field.is-error {
+  border-color: rgba(255, 138, 128, 0.7);
+}
+.lp-field.is-error label {
+  color: var(--bad);
+}
+.lp-field__error {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 2px;
+  margin: 0;
+  font-size: 12px;
+  color: var(--bad);
+}
+.lp-phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lp-field .lp-phone select {
+  flex: none;
+  width: auto;
+  padding-right: 24px;
+  border-right: 1px solid var(--line);
+  margin-right: 2px;
+  color: var(--gold);
+}
+.lp-count {
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+}
+
+.lp-picks p {
+  margin-bottom: 12px !important;
+}
+.lp-picks div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lp-picks button {
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.lp-picks button:hover {
+  border-color: var(--line-gold);
+  color: var(--ink);
+}
+.lp-picks button.is-on {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #0b0905;
+}
+
+.lp-launch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 20px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #0b0905;
+  font: 500 12.5px/1 var(--font-body);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  box-shadow: 0 0 40px rgba(233, 185, 73, 0.3);
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.4s, opacity 0.3s;
+}
+.lp-launch:hover:not(:disabled) {
+  background: var(--gold-2);
+  box-shadow: 0 12px 50px rgba(233, 185, 73, 0.4);
+}
+.lp-launch:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.lp-transmit {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+.lp-transmit__bar {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+.lp-transmit__bar i {
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: var(--gold);
+  transform: translateX(-110%);
+}
+.lp-transmit.is-busy .lp-transmit__bar i {
+  animation: lp-tx 1.4s var(--ease) infinite;
+}
+@keyframes lp-tx {
+  to {
+    transform: translateX(260%);
+  }
+}
+.lp-note {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.lp-done {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: clamp(40px, 8vh, 80px) 20px;
+  text-align: center;
+}
+.lp-done__ring {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 30px rgba(233, 185, 73, 0.35);
+}
+.lp-done__ring::before {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 23px;
+  width: 16px;
+  height: 26px;
+  border: solid var(--gold);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.lp-done__ring::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  animation: lp-ping 2.4s var(--ease) infinite;
+}
+@keyframes lp-ping {
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+.lp-done .ij-mono {
+  color: var(--ok) !important;
+}
+.lp-done h3 {
+  margin: 0;
+  font: 500 clamp(26px, 2.6vw, 40px) / 1.1 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+.lp-done p:not(.ij-mono) {
+  max-width: 42ch;
+  margin: 0 0 12px;
+  color: var(--ink-2);
+}
+
+.lp-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 26px;
+  border: 1px solid var(--line-gold);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--gold);
+  font: 500 12px/1 var(--font-body);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: background 0.4s, color 0.4s, border-color 0.4s, gap 0.5s var(--ease);
+}
+.lp-ghost:hover {
+  gap: 18px;
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #0b0905;
+}
+
+/* the direct line */
+.lp-direct__title {
+  margin: 0 0 24px;
+  font: 500 clamp(26px, 2.3vw, 38px) / 1.1 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+.lp-lines {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-lines a,
+.lp-lines div {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(10, 10, 12, 0.5);
+  color: var(--ink);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  transition: border-color 0.3s, background 0.3s;
+}
+.lp-lines a:hover {
+  border-color: var(--line-gold);
+  background: rgba(233, 185, 73, 0.05);
+}
+.lp-lines__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line-gold);
+  border-radius: 50%;
+  color: var(--gold);
+}
+.lp-lines small {
+  display: block;
+  margin: 3px 0 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.lp-lines address {
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.lp-direct__label {
+  margin: 30px 0 12px !important;
+}
+.lp-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lp-social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink-2);
+  transition: border-color 0.3s, color 0.3s;
+}
+.lp-social a:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.lp-status {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(10, 10, 12, 0.5);
+}
+.lp-status b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 15px;
+}
+.lp-status b i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+  animation: j-blink 2s ease-in-out infinite;
+}
+.lp-status p {
+  margin: 6px 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.lp-status a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lp-status--ok {
+  border-color: rgba(110, 231, 168, 0.4);
+  background: rgba(110, 231, 168, 0.06);
+}
+.lp-status--ok b i {
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+}
+.lp-status--lost {
+  border-color: rgba(255, 138, 128, 0.5);
+  background: rgba(255, 138, 128, 0.07);
+}
+.lp-status--lost b i {
+  background: var(--bad);
+  box-shadow: 0 0 8px var(--bad);
+}
+
+/* the verification dialog */
+.lp-otp {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: var(--pad);
+  background: rgba(0, 0, 0, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: lp-fade 0.35s var(--ease);
+}
+@keyframes lp-fade {
+  from {
+    opacity: 0;
+  }
+}
+.lp-otp__panel {
+  width: min(430px, 100%);
+  padding: clamp(26px, 3vw, 38px);
+  border: 1px solid var(--line-gold);
+  border-radius: 12px;
+  background: #0c0c0f;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.7), 0 0 60px rgba(233, 185, 73, 0.08);
+  animation: lp-rise 0.5s var(--ease);
+}
+@keyframes lp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.lp-otp__panel h3 {
+  margin: 12px 0 8px;
+  font: 500 30px/1.1 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+.lp-otp__copy {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.lp-otp__code {
+  display: block;
+  width: 100%;
+  margin: 22px 0 30px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink);
+  font: 400 32px/1 var(--mono);
+  letter-spacing: 0.6em;
+  text-align: center;
+  text-indent: 0.6em;
+}
+.lp-otp__code:focus {
+  border-color: var(--gold);
+}
+.lp-otp .lp-field__error {
+  position: static;
+  margin: -18px 0 18px;
+}
+.lp-otp__cancel {
+  display: block;
+  margin: 16px auto 0;
+  padding: 6px;
+  color: var(--ink-3);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.lp-otp__cancel:hover {
+  color: var(--ink);
+}
+
+/* =====================================================
+   03 · FIND OUR BASE (ordinary flow): the map card
+===================================================== */
+.lp-coords {
+  position: relative;
+  padding: 16vh 0 10vh;
+}
+.lp-coords__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.lp-coords__head .m-kicker {
+  margin-bottom: 16px;
+}
+.lp-coords__readout {
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  color: var(--gold);
+}
+.lp-coords__readout span {
+  color: var(--ink-3);
+}
+.lp-view {
+  position: relative;
+  height: clamp(320px, 42vw, 560px);
+  margin-top: clamp(28px, 5vh, 48px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0d0e10;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
+}
+.lp-map,
+.lp-map__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lp-map__road {
+  font: 400 11px var(--mono);
+  letter-spacing: 0.16em;
+  fill: rgba(243, 238, 228, 0.35);
+}
+.lp-map__label {
+  font: 400 11px var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  fill: rgba(243, 238, 228, 0.6);
+}
+.lp-map__ring {
+  fill: none;
+  stroke: #e9b949;
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lp-map-ping 2.8s var(--ease) infinite;
+}
+.lp-map__ring--2 {
+  animation-delay: 1.4s;
+}
+@keyframes lp-map-ping {
+  from {
+    opacity: 0.8;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+.lp-map__zoom {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(8, 8, 10, 0.8);
+}
+.lp-map__zoom button {
+  width: 34px;
+  height: 32px;
+  color: var(--ink-2);
+  font-size: 17px;
+  line-height: 1;
+  transition: color 0.3s, background 0.3s;
+}
+.lp-map__zoom button + button {
+  border-top: 1px solid var(--line);
+}
+.lp-map__zoom button:hover:not(:disabled) {
+  background: rgba(233, 185, 73, 0.1);
+  color: var(--gold);
+}
+.lp-map__zoom button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lp-card {
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  width: min(360px, calc(100% - 52px));
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(8, 8, 10, 0.82);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.lp-card .ij-mono {
+  color: var(--gold) !important;
+}
+.lp-card .ij-mono span {
+  margin: 0 6px;
+  opacity: 0.6;
+}
+.lp-card h3 {
+  margin: 10px 0 8px;
+  font: 500 24px/1.15 var(--font-heading);
+}
+.lp-card address {
+  font-size: 14px;
+  font-style: normal;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.lp-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #0b0905;
+  font: 500 11px/1 var(--font-body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background 0.3s, gap 0.4s var(--ease);
+}
+.lp-card__go:hover {
+  gap: 14px;
+  background: var(--gold-2);
+}
+
+/* =====================================================
+   04 · END OF TRANSMISSION
+===================================================== */
+.lp-finale__inner {
+  top: 44%;
+}
+/* the blue air above the night-side horizon (the planet itself is WebGL) */
+.lp-finale .j-stage::before {
+  content: '';
+  position: absolute;
+  right: -10%;
+  bottom: 0;
+  left: -10%;
+  height: 62%;
+  background:
+    radial-gradient(ellipse 58% 34% at 50% 52%, rgba(80, 130, 255, 0.3), rgba(80, 130, 255, 0.1) 55%, transparent 75%),
+    radial-gradient(ellipse 34% 14% at 50% 46%, rgba(150, 190, 255, 0.2), transparent 70%);
+  pointer-events: none;
+}
+.lp-finale__cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(28px, 5vh, 44px);
+}
+.lp-finale__cta .m-btn {
+  box-shadow: 0 0 46px rgba(233, 185, 73, 0.35);
+}
+
+/* =====================================================
+   NO WEBGL — reads as a page
+===================================================== */
+.gl-off.lp .j-main {
+  background: #000;
+}
+.gl-off .lp-pin,
+.gl-off .ij-transit {
+  display: none;
+}
+.gl-off .lp-hero__copy {
+  max-width: 760px;
+}
+
+/* =====================================================
+   SMALLER SCREENS
+===================================================== */
+@media (max-width: 1100px) {
+  .lp-brief__grid {
+    grid-template-columns: 1fr;
+  }
+  .lp-direct {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+  .lp-direct > .m-kicker,
+  .lp-direct__title,
+  .lp-lines {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .lp .j-hud {
+    display: none;
+  }
+  .lp-hero__copy {
+    top: auto;
+    right: var(--pad);
+    bottom: 8vh;
+    max-width: none;
+    translate: none;
+  }
+  .lp-hero__title {
+    font-size: clamp(38px, 10.6vw, 58px);
+  }
+  .lp-hero__copy .j-lead {
+    font-size: 15px;
+  }
+  .lp-hero__copy .m-kicker {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+  }
+  .lp-form__bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  /* no room beside the satellite on a phone */
+  .lp-sat {
+    display: none;
+  }
+  /* under the beacon, not beside it: there is no room to the right */
+  .lp-pin--base {
+    translate: -50% 16px;
+  }
+  .lp-pin--base::before {
+    display: none;
+  }
+  .lp-pin {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+  .lp-form__fields {
+    grid-template-columns: 1fr;
+  }
+  .lp-coords__head {
+    display: block;
+  }
+  .lp-view {
+    height: auto;
+    overflow: visible;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .lp-map {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .lp-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin-top: 14px;
+  }
+  .lp-transmit {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .lp-transmit .ij-mono:last-child {
+    display: none;
+  }
+  .lp-direct {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-otp,
+  .lp-otp__panel,
+  .lp-done__ring::after,
+  .lp-transmit__bar i {
+    animation: none;
+  }
+}

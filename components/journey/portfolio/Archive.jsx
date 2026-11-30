@@ -13,7 +13,7 @@ import { archive, archiveCopy, CATEGORIES } from '@/lib/journey/portfolio-data';
    set changes (the list is re-keyed on filter / sort).
 ===================================================== */
 
-const PAGE = 9;
+const PAGE = 6;
 const MORE = 6;
 
 function Tile({ m, i }) {

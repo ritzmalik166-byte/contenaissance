@@ -63,35 +63,74 @@
   top: 0;
   left: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
-  padding: 6px 0;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--ink);
-  font: 500 11px/1 var(--font-body);
-  letter-spacing: 0.24em;
+  font: 600 12px/1.35 var(--font-body);
+  letter-spacing: 0.26em;
+  text-align: left;
   text-transform: uppercase;
-  white-space: nowrap;
   text-shadow: 0 1px 12px #000, 0 0 2px #000;
   cursor: pointer;
-  translate: calc(var(--r, 12px) + 8px) -50%;
+  /* text sits up and to the right of the world, joined by an angled leader */
+  translate: calc(var(--r, 12px) * 0.7 + 40px) calc(-100% - var(--r, 12px) * 0.7 + 4px);
   transition: color 0.3s;
 }
+/* leader: a dot on the planet's edge, a diagonal run, then a short level line into the text */
 .sv-tag i {
-  width: 18px;
+  position: absolute;
+  left: -40px;
+  top: calc(100% - 8px);
+  width: 34px;
+  height: 14px;
+  pointer-events: none;
+}
+.sv-tag i::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  width: 24px;
   height: 1px;
   background: var(--gold);
-  transition: width 0.5s var(--ease);
+  transform-origin: 0 50%;
+  rotate: -36deg;
+  box-shadow: 0 0 6px rgba(233, 185, 73, 0.7);
+}
+.sv-tag i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffd57a;
+  box-shadow: 0 0 10px 2px rgba(233, 185, 73, 0.8), 22px -12px 0 -2px transparent;
+}
+.sv-tag span::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: calc(100% - 8px);
+  width: 14px;
+  height: 1px;
+  background: var(--gold);
 }
 .sv-tag span {
   color: var(--gold);
 }
+.sv-tag b {
+  display: block;
+  max-width: 14ch;
+  font-weight: 600;
+  white-space: normal;
+}
 .sv-tag:hover {
   color: var(--gold-2);
-}
-.sv-tag:hover i {
-  width: 30px;
 }
 
 /* "Approaching · Planet 02 · Neptune" between worlds */
@@ -119,7 +158,8 @@
 .sv-panel {
   top: 50%;
   width: min(640px, 37vw);
-  translate: 0 -50%;
+  /* scroll parallax: the copy drifts gently against the scroll (--p from the engine) */
+  translate: 0 calc(-50% + (0.5 - var(--p, 0.5)) * 40px);
   isolation: isolate;
 }
 .sv-world--left .sv-panel {
@@ -313,7 +353,8 @@
 ===================================================== */
 .sv-show {
   top: 50%;
-  translate: 0 -50%;
+  /* the showcase moves on a faster layer than the copy */
+  translate: 0 calc(-50% + (0.5 - var(--p, 0.5)) * -110px);
 }
 .sv-world--left .sv-show {
   left: 45.5vw;
@@ -1276,10 +1317,6 @@ button.sv-film__frame:hover .sv-play {
     gap: 6px;
     font-size: 9px;
     letter-spacing: 0.14em;
-    translate: calc(var(--r, 8px) + 4px) -50%;
-  }
-  .sv-tag i {
-    width: 10px;
   }
 
   .sv-world--left .sv-scrim,
@@ -1428,6 +1465,224 @@ button.sv-film__frame:hover .sv-play {
   .sv-net__lines line,
   .sv-net__hub::after,
   .sv-id__type b {
+    animation: none;
+  }
+}
+
+/* =====================================================
+   MOTION LAYER for every world: scroll + hover
+===================================================== */
+/* the big outlined number drifts with the scroll, slower than the copy */
+.sv-numeral {
+  translate: 0 calc((0.5 - var(--p, 0.5)) * 120px);
+  transition: -webkit-text-stroke-color 0.8s;
+}
+.sv-world.is-on .sv-numeral {
+  -webkit-text-stroke-color: rgba(233, 185, 73, 0.12);
+}
+
+/* title: a wipe from the left once the world is reached */
+.sv-panel__title {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s var(--ease) 0.1s, opacity 0.8s var(--ease), transform 1s var(--ease);
+}
+.sv-world.is-on .sv-panel__title {
+  clip-path: inset(0 -2% -12% 0);
+}
+
+/* the gold tagline shimmers once as it lands */
+.sv-world.is-on .sv-panel__tag {
+  background: linear-gradient(100deg, var(--gold) 0%, var(--gold) 40%, #fff3c8 50%, var(--gold) 60%, var(--gold) 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sv-shine 2.4s var(--ease) 0.5s both;
+}
+@keyframes sv-shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+/* capability rows: a gold line sweeps under the row on hover */
+.sv-caps li {
+  position: relative;
+}
+.sv-caps li::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(233, 185, 73, 0));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease);
+}
+.sv-caps li:hover::after,
+.sv-caps li.is-open::after {
+  transform: scaleX(1);
+}
+.sv-caps button:hover .sv-caps__n {
+  color: var(--gold-2);
+}
+
+/* explore: a light sweep on hover */
+.ij-explore {
+  position: relative;
+  overflow: hidden;
+}
+.ij-explore::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.8s var(--ease);
+  pointer-events: none;
+}
+.ij-explore:hover::before {
+  left: 130%;
+}
+
+/* showcase: 3D tilt toward the pointer + a glare that follows it */
+.sv-tilt {
+  perspective: 1200px;
+}
+.sv-tilt__in {
+  position: relative;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease);
+}
+.sv-tilt__glare {
+  position: absolute;
+  inset: -4%;
+  border-radius: 12px;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 236, 190, 0.16), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.sv-show:hover .sv-tilt__glare {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-panel,
+  .sv-show,
+  .sv-numeral {
+    translate: 0 -50%;
+  }
+  .sv-numeral {
+    translate: none;
+  }
+  .sv-tilt__in {
+    transform: none;
+  }
+  .sv-world.is-on .sv-panel__tag {
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  .sv-panel,
+  .sv-show {
+    translate: none;
+  }
+}
+
+/* =====================================================
+   LIVE SHOWCASE CYCLES
+===================================================== */
+.sv-swap {
+  animation: sv-swapin 0.9s var(--ease) both;
+}
+@keyframes sv-swapin {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(1.06);
+  }
+}
+.sv-stat {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 7px 12px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--gold) !important;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  animation: sv-swap 0.7s var(--ease) 0.3s both;
+}
+.sv-id__img figcaption {
+  top: auto;
+  bottom: 14px;
+}
+.sv-id__type li {
+  transition: transform 0.6s var(--ease) calc(0.6s + var(--i) * 0.1s), box-shadow 0.5s;
+}
+.sv-world.is-on .sv-id__type li.is-cur {
+  transform: scale(1.25);
+  transition-delay: 0s;
+  box-shadow: 0 0 0 3px rgba(233, 185, 73, 0.35), 0 0 18px var(--c);
+}
+.sv-net__lines line {
+  transition: stroke 0.5s, stroke-width 0.5s;
+}
+.sv-net__lines line.is-cur {
+  stroke: var(--gold) !important;
+  stroke-width: 2;
+}
+.sv-net__node i {
+  transition: background 0.4s, box-shadow 0.4s, transform 0.4s var(--ease);
+}
+.sv-net__node.is-cur i {
+  background: var(--gold);
+  box-shadow: 0 0 16px var(--gold), 0 0 0 6px rgba(233, 185, 73, 0.18);
+  transform: scale(1.3);
+}
+.sv-net__node.is-cur {
+  color: var(--gold) !important;
+}
+.sv-net__count {
+  margin-left: 8px;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* mission plan: a stage's copy arrives as the scroll reaches it */
+.sv-arc .sv-arc__text {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(6px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), filter 0.7s var(--ease);
+}
+.sv-arc li.is-done .sv-arc__text {
+  opacity: 0.6;
+  transform: none;
+  filter: none;
+}
+.sv-arc li.is-current .sv-arc__text {
+  opacity: 1;
+}
+.sv-arc li.is-current h3 {
+  color: var(--gold-2, #ffd57a);
+}
+.sv-arc__node {
+  opacity: 0.45;
+}
+.sv-arc li.is-done .sv-arc__node {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-swap,
+  .sv-stat {
     animation: none;
   }
 }

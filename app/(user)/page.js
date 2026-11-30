@@ -1,6 +1,5 @@
 import Journey from '@/components/journey/Journey';
-import { getPosts, normalizePost } from '@/lib/user/blog';
-import blogSnapshot from '@/lib/user/blog.json';
+import { getPosts } from '@/lib/user/blog';
 export const revalidate = 3600;
 
 export const metadata = {
@@ -48,8 +47,6 @@ export default async function Home() {
   } catch {
     posts = [];
   }
-  // the homepage always shows field notes: fall back to the bundled snapshot
-  if (!posts?.length) posts = (blogSnapshot?.data || []).map(normalizePost).filter(Boolean);
   const latest = (posts || [])
     .slice(0, 4)
     .map(({ slug, title, image, date, readTime, excerpt, description }) => ({

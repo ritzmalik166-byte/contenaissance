@@ -846,3 +846,138 @@ button.ms-tile__card {
     transform: none;
   }
 }
+
+/* =====================================================
+   MISSION EXIT: the copy leaves, the shot zooms out of frame
+===================================================== */
+.ms-mission {
+  --e: clamp(0, calc((var(--p, 0) - 0.66) / 0.3), 1);
+}
+.ms-mission--media-left { --dir: -1; }
+.ms-mission--media-right { --dir: 1; }
+.ms-mission__media .ms-shot {
+  --e: clamp(0, calc((var(--p, 0) - 0.66) / 0.3), 1);
+  transform: translate3d(calc(var(--e) * var(--dir, -1) * 14vw), calc((0.5 - var(--p, 0.5)) * 90px), 0) scale(calc(1 + var(--e) * var(--e) * 0.55));
+  transform-origin: 50% 50%;
+  filter: blur(calc(var(--e) * var(--e) * 6px));
+}
+.ms-mission__copy {
+  --e: clamp(0, calc((var(--p, 0) - 0.6) / 0.14), 1);
+  filter: blur(calc(var(--e) * 8px));
+}
+.ms-mission__copy > * {
+  translate: calc(var(--e, 0) * var(--dir, -1) * -40px) 0;
+}
+
+/* =====================================================
+   FINALE: countdown → lift-off
+===================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ms-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(18px, 3vh, 28px);
+  padding: 9px 16px;
+  border: 1px solid var(--line-gold);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--gold) !important;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.ms-countdown span {
+  color: var(--ink-3);
+}
+.ms-countdown__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff5a4a;
+  box-shadow: 0 0 10px #ff5a4a;
+  animation: ms-blink 0.9s steps(1) infinite;
+}
+.ms-finale.is-launched .ms-countdown__dot {
+  background: #5dff9a;
+  box-shadow: 0 0 12px #5dff9a;
+  animation: none;
+}
+@keyframes ms-blink {
+  50% { opacity: 0.2; }
+}
+.ms-countdown__t {
+  min-width: 7ch;
+  padding-left: 10px;
+  border-left: 1px solid var(--line-gold);
+  color: var(--ink);
+  font-weight: 500;
+  animation: ms-tick 0.5s var(--ease);
+}
+@keyframes ms-tick {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+.ms-finale__title .ms-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+}
+.ms-finale__title .ms-word > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 1s var(--ease) calc(1.8s + var(--d));
+}
+.ms-finale.is-live .ms-finale__title .ms-word > span {
+  transform: none;
+}
+.ms-finale.is-launched .ms-finale__title {
+  animation: ms-shake 0.5s 0.1s;
+}
+@keyframes ms-shake {
+  25% { translate: 1px -1px; }
+  50% { translate: -1px 1px; }
+  75% { translate: 1px 0; }
+}
+.ms-finale__cta {
+  opacity: 0;
+  transform: translateY(20px) scale(0.96);
+  transition: opacity 0.8s var(--ease) 2.9s, transform 0.8s var(--ease) 2.9s;
+}
+.ms-finale.is-live .ms-finale__cta {
+  opacity: 1;
+  transform: none;
+}
+.ms-finale.is-launched .ms-finale__cta .m-btn {
+  animation: ms-glow 2.4s ease-in-out infinite;
+}
+@keyframes ms-glow {
+  50% { box-shadow: 0 0 70px rgba(233, 185, 73, 0.65), 0 0 0 8px rgba(233, 185, 73, 0.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-finale__title .ms-word > span,
+  .ms-finale__cta {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+  .ms-mission__media .ms-shot,
+  .ms-mission__copy {
+    filter: none;
+  }
+}
+.gl-off .ms-finale__title .ms-word > span,
+.gl-off .ms-finale__cta {
+  transform: none;
+  opacity: 1;
+}
