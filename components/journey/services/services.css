@@ -138,21 +138,17 @@
 /* =====================================================
    02–07 · THE WORLDS
 ===================================================== */
+/* faded in/out by the engine from the chapter's scroll (j-beat), so it is gone
+   before the stage scrolls away — otherwise its hard bottom edge slides up the screen */
 .sv-scrim {
-  position: absolute;
   inset: 0;
-  opacity: 0;
   pointer-events: none;
-  transition: opacity 1.2s var(--ease);
 }
 .sv-world--left .sv-scrim {
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 32%, rgba(0, 0, 0, 0) 56%);
 }
 .sv-world--right .sv-scrim {
   background: linear-gradient(270deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 32%, rgba(0, 0, 0, 0) 56%);
-}
-.sv-world.is-on .sv-scrim {
-  opacity: 1;
 }
 
 .sv-panel {
@@ -1087,7 +1083,7 @@ button.sv-film__frame:hover .sv-play {
   justify-self: end;
 }
 .sv-arc {
-  --q: clamp(0, calc((var(--p, 0) - 0.08) / 0.624), 1);
+  /* --q (0..1 along the arc) is set by the engine: it travels node to node and pauses on each */
   top: 42vh;
   right: calc(var(--pad) + 60px);
   bottom: 22vh;
@@ -1112,7 +1108,7 @@ button.sv-film__frame:hover .sv-play {
   stroke: var(--gold);
   stroke-width: 1.5;
   stroke-dasharray: 1;
-  stroke-dashoffset: calc(1 - var(--q));
+  stroke-dashoffset: calc(1 - var(--q, 0));
   filter: drop-shadow(0 0 6px rgba(233, 185, 73, 0.6));
 }
 .sv-arc__rail {
@@ -1405,7 +1401,7 @@ button.sv-film__frame:hover .sv-play {
     position: absolute;
     inset: 0;
     background: var(--gold);
-    transform: scaleY(var(--q));
+    transform: scaleY(var(--qi, 0));
     transform-origin: top;
   }
   .sv-arc ol {

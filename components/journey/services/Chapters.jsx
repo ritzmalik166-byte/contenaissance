@@ -106,7 +106,7 @@ export function WorldChapter({ w }) {
       aria-labelledby={id}
     >
       <div className="j-stage">
-        <div className="sv-scrim" aria-hidden="true" />
+        <div className="j-beat sv-scrim" data-in="0.06" data-out="0.93" data-f="0.07" aria-hidden="true" />
 
         <p className="j-beat j-center ij-transit" data-in="-1" data-out="0.09" aria-hidden="true">
           <span>Approaching</span> Planet {w.code} · {w.planet}
