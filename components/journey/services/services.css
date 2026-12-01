@@ -1287,7 +1287,7 @@ button.sv-phone__screen {
 }
 
 /* phones: the world sits in the upper half, the copy below it */
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1199px) and (max-aspect-ratio: 17/20) {
   /* the copy uses the full height here; the HUD would sit on it */
   .sv .j-hud {
     display: none;
@@ -1435,7 +1435,7 @@ button.sv-phone__screen {
 }
 
 /* short landscape screens: tighten the world copy */
-@media (max-height: 760px) and (min-width: 761px) {
+@media (max-height: 760px) and (min-width: 761px) and (min-aspect-ratio: 171/200) {
   .sv-panel__title {
     font-size: clamp(32px, 3.4vw, 56px);
   }
@@ -1584,7 +1584,7 @@ button.sv-phone__screen {
     animation: none;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1199px) and (max-aspect-ratio: 17/20) {
   .sv-panel,
   .sv-show {
     translate: none;
@@ -1852,7 +1852,7 @@ button.sv-phone__screen {
   transform-origin: 100% 100%;
 }
 /* the header stays on one line on desktop */
-@media (min-width: 761px) {
+@media (min-width: 761px) and (min-aspect-ratio: 171/200), (min-width: 1200px) {
   .sv-net__chart p {
     white-space: nowrap;
   }
@@ -1882,7 +1882,7 @@ button.sv-phone__screen {
 }
 
 /* phones: the overview's planet names crowd the hero copy, so hide them */
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1199px) and (max-aspect-ratio: 17/20) {
   .sv-tag-anchor {
     display: none;
   }
@@ -2038,7 +2038,7 @@ button.sv-phone__screen {
   max-width: min(46vw, 820px);
   translate: 0 -50%;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1199px) and (max-aspect-ratio: 17/20) {
   .sv-interlude {
     top: auto;
     right: var(--pad);
@@ -2062,7 +2062,7 @@ button.sv-phone__screen {
 .sv-hero__cta {
   margin-bottom: 40px;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1199px) and (max-aspect-ratio: 17/20) {
   .sv-hero {
     top: auto;
     translate: none;
@@ -2160,7 +2160,7 @@ button.sv-phone__screen {
   opacity: 1;
   translate: 0 0;
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1199px) and (max-aspect-ratio: 17/20) {
   .sv-rail {
     display: none;
   }
@@ -2169,7 +2169,7 @@ button.sv-phone__screen {
 .sv-hero {
   max-width: min(980px, 56vw);
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1199px) and (max-aspect-ratio: 17/20) {
   .sv-hero__title {
     white-space: normal;
   }
@@ -2237,8 +2237,186 @@ button.sv-phone__screen {
   font-weight: 500;
   color: var(--gold);
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1199px) and (max-aspect-ratio: 17/20) {
   .sv-fo {
     top: 11vh;
+  }
+}
+
+
+/* =====================================================
+   MORE DEVICES
+===================================================== */
+/* touch screens: every control is at least ~40px tall to hit with a thumb */
+@media (hover: none) and (pointer: coarse) {
+  .sv-rail button {
+    min-height: 40px;
+    padding: 0 4px;
+  }
+  .sv-finale__direct a {
+    display: inline-block;
+    padding: 11px 4px;
+  }
+  .sv-tag {
+    padding: 9px 0;
+  }
+}
+
+/* portrait tablets: the stacked layout, the copy column centred and sized up */
+@media (min-width: 600px) and (max-width: 1199px) and (max-aspect-ratio: 17/20) {
+  .sv {
+    --col: min(calc(100vw - 2 * var(--pad)), 660px);
+  }
+  .sv-hero {
+    right: auto;
+    left: calc(50% - var(--col) / 2);
+    width: var(--col);
+    bottom: 8vh;
+  }
+  .sv-hero__title {
+    font-size: clamp(48px, 7vw, 72px);
+  }
+  .sv-hero__sub {
+    font-size: 17px;
+  }
+  .sv-world--left .sv-panel,
+  .sv-world--right .sv-panel {
+    right: auto;
+    left: calc(50% - var(--col) / 2);
+    width: var(--col);
+    bottom: max(5vh, 28px);
+  }
+  .sv-numeral {
+    top: -100px;
+    font-size: 220px;
+  }
+  .sv-panel__stage {
+    display: block;
+  }
+  .sv-panel__title {
+    font-size: clamp(42px, 6.4vw, 60px);
+  }
+  .sv-panel__tag {
+    font-size: 20px;
+  }
+  .sv-panel__body {
+    -webkit-line-clamp: 4;
+    font-size: 16px;
+  }
+  .sv-caps button {
+    padding: 13px 0;
+    font-size: 17px;
+  }
+  .sv-caps__body p {
+    font-size: 15px;
+  }
+  .sv-process__head .j-lead {
+    font-size: 17px;
+  }
+  .sv-arc ol {
+    gap: 24px;
+  }
+  .sv-arc h3 {
+    font-size: 24px;
+  }
+  .sv-arc p {
+    font-size: 15px;
+  }
+}
+
+/* landscape phones: little height, so keep the side-by-side layout, compact */
+@media (max-height: 500px) and (min-aspect-ratio: 3/2) {
+  .sv .j-hud,
+  .sv-numeral,
+  .sv-panel__stage,
+  .sv-caps,
+  .sv-fo,
+  .sv-tag {
+    display: none;
+  }
+  .sv-hero {
+    max-width: 54vw;
+  }
+  .sv-hero__title {
+    font-size: clamp(28px, 4.2vw, 42px);
+  }
+  .sv-hero__sub {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 10px;
+    font-size: 13px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .sv-hero .m-kicker {
+    margin-bottom: 8px;
+  }
+  .sv-world--left .sv-panel,
+  .sv-world--right .sv-panel {
+    width: min(40vw, 380px);
+  }
+  .sv-panel__title {
+    margin-top: 6px;
+    font-size: clamp(24px, 3.6vw, 34px);
+  }
+  .sv-panel__tag {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  .sv-panel__body {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 8px;
+    font-size: 13px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .sv-panel .ij-explore {
+    margin-top: 12px;
+    padding: 12px 20px;
+  }
+  .sv-rail button {
+    min-height: 34px;
+  }
+  .sv-rail em {
+    display: none;
+  }
+  .sv-process__head {
+    top: 12px;
+  }
+  .sv-arc h3 {
+    font-size: 15px;
+  }
+  .sv-arc p {
+    display: none;
+  }
+}
+
+/* very large screens: type grows with the screen, within reason */
+@media (min-width: 1800px) {
+  .sv-hero {
+    max-width: min(46vw, 1000px);
+  }
+  .sv-hero__title {
+    font-size: clamp(96px, 5vw, 136px);
+  }
+  .sv-hero__sub {
+    max-width: 60ch;
+    font-size: 20px;
+  }
+  .sv-panel {
+    width: min(620px, 32vw);
+  }
+  .sv-panel__title {
+    font-size: clamp(60px, 3.4vw, 88px);
+  }
+  .sv-panel__tag {
+    font-size: 24px;
+  }
+  .sv-panel__body {
+    font-size: 18px;
+  }
+  .sv-caps button {
+    font-size: 19px;
   }
 }

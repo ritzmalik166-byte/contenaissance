@@ -1128,3 +1128,86 @@
 .lp-view .lp-card {
   z-index: 2;
 }
+
+
+/* =====================================================
+   MORE DEVICES
+===================================================== */
+/* portrait tablets: the hero stacks like a phone's (Earth above, copy below; matches
+   S.narrow() in lib/journey/stage.js), but the form keeps its two columns */
+@media (min-width: 761px) and (max-width: 1199px) and (max-aspect-ratio: 17/20) {
+  .lp .j-hud {
+    display: none;
+  }
+  .lp-hero__copy {
+    top: auto;
+    right: var(--pad);
+    bottom: 8vh;
+    left: var(--pad);
+    max-width: 720px;
+    translate: none;
+  }
+  .lp-hero__title {
+    font-size: clamp(56px, 8.4vw, 84px);
+  }
+  .lp-hero__copy .j-lead {
+    font-size: 18px;
+  }
+  .lp-sat {
+    display: none;
+  }
+  .lp-pin--base {
+    translate: -50% 16px;
+  }
+  .lp-pin--base::before {
+    display: none;
+  }
+}
+
+/* landscape phones: little height, so compact everything */
+@media (max-height: 500px) and (min-aspect-ratio: 3/2) {
+  .lp .j-hud,
+  .lp-sat {
+    display: none;
+  }
+  .lp-hero__copy {
+    max-width: 56vw;
+  }
+  .lp-hero__title {
+    font-size: clamp(28px, 4.4vw, 42px);
+  }
+  .lp-hero__copy .j-lead {
+    margin-top: 10px;
+    font-size: 13.5px;
+  }
+  .lp-hero__row {
+    margin-top: 14px;
+  }
+  .lp-hero__copy .m-kicker {
+    margin-bottom: 8px;
+  }
+  .lp-brief {
+    padding-top: 8vh;
+  }
+  .lp-form {
+    padding: 18px;
+  }
+}
+
+/* very large screens */
+@media (min-width: 1800px) {
+  .lp-hero__title {
+    font-size: clamp(98px, 5vw, 136px);
+  }
+  .lp-hero__copy .j-lead {
+    font-size: 20px;
+  }
+  .lp-field input,
+  .lp-field select {
+    height: 54px;
+    font-size: 16.5px;
+  }
+  .lp-field__box {
+    min-height: 56px;
+  }
+}

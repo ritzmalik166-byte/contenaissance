@@ -178,7 +178,7 @@
 
 /* MOBILE */
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (max-height: 500px) {
   .floating-contact {
     right: 12px;
     bottom: 16px;

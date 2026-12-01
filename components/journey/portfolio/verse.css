@@ -1244,7 +1244,7 @@ figure.pv-tile__card { cursor: default; }
   .pv-grid { grid-template-columns: repeat(2, 1fr); }
   .pv-pager { display: none; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-width: 1199px) and (max-aspect-ratio: 17/20) {
   .pv-hero { height: 210vh; }
   .pv-mission { height: 220vh; }
   .pv-hero__copy { top: 64%; }
@@ -1257,14 +1257,17 @@ figure.pv-tile__card { cursor: default; }
   .pv-tag--planet { font-size: 9px; letter-spacing: 0.16em; }
   .pv-tag--planet small { display: none; }
 
-  /* media on top, copy below, both full width */
+  /* media on top, copy right below it; --mw = the media's width (capped on tablets) */
+  .pv-mission {
+    --mw: min(calc(100vw - 2 * var(--pad)), 680px);
+  }
   .pv-mission__media,
   .pv-mission--media-left .pv-mission__media,
   .pv-mission--media-right .pv-mission__media {
-    top: 13vh;
-    right: var(--pad);
-    left: var(--pad);
-    width: auto;
+    top: 12vh;
+    right: auto;
+    left: calc(50% - var(--mw) / 2);
+    width: var(--mw);
     translate: none;
   }
   .pv-screen,
@@ -1278,13 +1281,16 @@ figure.pv-tile__card { cursor: default; }
   .pv-mission__copy,
   .pv-mission--media-left .pv-mission__copy,
   .pv-mission--media-right .pv-mission__copy {
-    top: auto;
-    right: var(--pad);
-    bottom: 15vh;
-    left: var(--pad);
-    width: auto;
+    /* media height = width × 9.4 / 16 */
+    top: calc(12vh + var(--mw) * 0.5875 + 30px);
+    right: auto;
+    bottom: auto;
+    left: calc(50% - var(--mw) / 2);
+    width: var(--mw);
     translate: none;
   }
+  .pv-mission__title { font-size: clamp(30px, 8.5vw, 56px); }
+  .pv-countdown { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 2 * var(--pad)); font-size: 9.5px; letter-spacing: 0.16em; }
   .pv-mission__num { font-size: 120px; top: -0.4em; }
   .pv-mission__body { font-size: 14.5px; margin-top: 12px; }
   .pv-mission__cat { margin-top: 12px; }
@@ -1326,4 +1332,116 @@ figure.pv-tile__card { cursor: default; }
     transition: none;
   }
   .pv-screen__frame { clip-path: none; transition: none; }
+}
+
+
+/* =====================================================
+   MORE DEVICES
+===================================================== */
+/* short phones (SE-class, or browser bars showing): trim what doesn't fit */
+@media (max-width: 760px) and (max-height: 700px) {
+  .pv-stats { display: none; }
+  .pv-hero__copy { top: 62%; }
+  .pv-mission__body {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pv-mission__num { font-size: 96px; }
+  .pv-mission .ij-explore { margin-top: 4px; }
+  .pv .j-hud { display: none; }
+}
+@media (max-width: 360px) {
+  .pv-stats { gap: 12px; }
+  .pv-stats b { font-size: 20px; }
+  .pv-hero__sub { font-size: 14px; }
+  .pv-views button { width: 108px; }
+  .pv-views__pill { width: 108px; }
+  .pv-views__pill--orbit { transform: translateX(108px); }
+}
+
+/* portrait tablets: the stacked layout, sized up for the bigger screen */
+@media (min-width: 600px) and (max-width: 1199px) and (max-aspect-ratio: 17/20) {
+  .pv-hero__title { font-size: clamp(64px, 10vw, 104px); }
+  .pv-hero__sub { font-size: 18px; max-width: 46ch; }
+  .pv-stats span { font-size: 10px; letter-spacing: 0.22em; }
+  .pv-frame,
+  .pv-readout { display: block; }
+  .pv-mission__media,
+  .pv-mission--media-left .pv-mission__media,
+  .pv-mission--media-right .pv-mission__media { top: 14vh; }
+  .pv-mission__copy,
+  .pv-mission--media-left .pv-mission__copy,
+  .pv-mission--media-right .pv-mission__copy { top: calc(14vh + var(--mw) * 0.5875 + 44px); }
+  .pv-mission__body { font-size: 17px; }
+  .pv-mission__meta { display: flex; }
+  .pv-mission__num { font-size: 180px; }
+  .pv-screen__hint { display: block; }
+  .pv-tag--planet small { display: block; }
+  .pv-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; gap: 20px; }
+  .pv-tile__line { max-height: 0; opacity: 0; }
+  .pv-archive__head { flex-direction: row; align-items: flex-end; }
+  .pv-archive__side { align-items: flex-end; }
+  .pv-archive__body { text-align: right; }
+  .pv-filters { flex-direction: row; align-items: center; }
+  .pv-countdown { font-size: 11px; letter-spacing: 0.24em; }
+}
+
+/* landscape phones: little height, so the side-by-side layout, compact */
+@media (max-height: 500px) and (min-aspect-ratio: 3/2) {
+  .pv-hero { height: 200vh; }
+  .pv-mission { height: 220vh; }
+  .pv-frame,
+  .pv-readout,
+  .pv-tag--core,
+  .pv-tag--planet,
+  .pv-stats,
+  .pv-pager,
+  .pv-mission__meta,
+  .pv-screen__hint,
+  .pv .j-hud { display: none; }
+  .pv-hero__copy { top: 58%; }
+  .pv-hero__copy .m-kicker { margin-bottom: 8px; }
+  .pv-hero__title { font-size: clamp(34px, 7.4vh + 2vw, 60px); }
+  .pv-hero__sub { margin-top: 10px; font-size: 13.5px; }
+  .pv-intro .j-lead { font-size: 14px; }
+  .pv-mission__media { width: 46vw; }
+  .pv-mission__copy { width: 40vw; }
+  .pv-mission__num { font-size: 110px; }
+  .pv-mission__code { margin-bottom: 8px; }
+  .pv-mission__title { font-size: clamp(24px, 4vw, 36px); }
+  .pv-mission__cat { margin-top: 8px; }
+  .pv-mission__body {
+    margin-top: 8px;
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pv-mission .ij-explore { margin-top: 10px; padding: 12px 20px; }
+  .pv-screen__play { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+  .pv-archive { padding: 18vh 0 12vh; }
+  .pv-grid { grid-auto-rows: 110px; }
+  .pv-orbit__stage { --card: 170px !important; }
+  .pv-finale__title { font-size: clamp(28px, 4.4vw, 44px); }
+  .pv-finale__cta { margin-top: 16px; }
+  .pv-countdown { margin-bottom: 10px; }
+}
+
+/* laptops with short screens (e.g. 1366 × 768, iPad landscape): stats and corner readouts don't fit together */
+@media (min-width: 761px) and (max-height: 820px) and (min-aspect-ratio: 17/20) {
+  .pv-readout { display: none; }
+}
+
+/* very large screens: let the type and media grow with the screen, within reason */
+@media (min-width: 1800px) {
+  .pv-hero__title { font-size: clamp(128px, 6.6vw, 180px); }
+  .pv-hero__sub { font-size: 21px; }
+  .pv-mission__media { width: min(44vw, 1100px); }
+  .pv-mission__copy { width: min(30vw, 680px); }
+  .pv-mission__title { font-size: clamp(72px, 3.8vw, 104px); }
+  .pv-mission__body { font-size: 19px; }
+  .pv-grid { grid-auto-rows: 200px; gap: 28px; }
 }
