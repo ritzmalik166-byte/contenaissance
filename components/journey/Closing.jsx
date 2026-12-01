@@ -143,6 +143,10 @@ export function Footer() {
                 <small>Call</small>
                 <a href={site.phoneHref}>{site.phone}</a>
               </li>
+              <li>
+                <small>Visit</small>
+                <address>{site.address}</address>
+              </li>
             </ul>
           </div>
 

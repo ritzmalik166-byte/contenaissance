@@ -2764,3 +2764,10 @@ html:has(.journey) .floating-contact {
 @keyframes j-imgmodal-img {
   from { opacity: 0; transform: scale(0.94); }
 }
+.m-footer__reach address {
+  max-width: 30ch;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
