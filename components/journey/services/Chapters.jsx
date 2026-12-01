@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useJStep, useJActive, scrollToProgress } from '../hooks';
 import Button from '../ui/Button';
 import { Kicker } from '../ui/Text';
-import Showcase, { FilmRing } from './Showcases';
+import Showcase, { FilmMeta } from './Showcases';
 import { intro, worlds, process, finale } from '@/lib/journey/services-data';
 import { site } from '@/lib/journey/data';
 
@@ -163,11 +163,9 @@ export function WorldChapter({ w }) {
         </div>
 
         {w.show === 'film' ? (
-          // a planetary ring of films, pinned to the planet by the engine
-          <div className="j-anchor sv-r3-anchor" data-anchor={`p-${w.index}`}>
-            <div className="j-beat sv-r3-beat" data-in="0.1" data-out="0.95" data-progress>
-              <FilmRing live={active && on} />
-            </div>
+          // the reels themselves orbit the planet in 3D (lib/journey/film-orbit.js); this is their slate
+          <div className="j-beat sv-fo" data-in="0.12" data-out="0.95">
+            <FilmMeta live={active && on} />
           </div>
         ) : (
           <div className="j-beat sv-show" data-in="0.15" data-out="0.95" data-progress onPointerEnter={hover(true)} onPointerLeave={(e) => (hover(false)(), untilt(e))} onPointerMove={tilt}>

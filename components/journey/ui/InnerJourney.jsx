@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { isTouch, prefersReducedMotion } from '@/lib/user/gsap';
 import { useReveal } from '../hooks';
 import Navigation from './Navigation';
-import Cursor from './Cursor';
 import ImageModal from './ImageModal';
 import { Footer } from '../Closing';
 import '../journey.css';
@@ -12,7 +11,7 @@ import '../journey.css';
 /* =====================================================
    The frame every inner-page journey shares (services,
    portfolio): the fixed WebGL canvas, the veil that lifts
-   when the world is ready, film grain, cursor, navigation,
+   when the world is ready, film grain, navigation,
    the chapter HUD, the page's chapters and the footer.
 
    `engine(opts)` loads and creates the page's world, e.g.
@@ -62,7 +61,6 @@ export default function InnerJourney({ className = '', engine, readyEvent, skip,
       <canvas ref={canvas} className="j-canvas" aria-hidden="true" />
       <div className="j-veil ij-veil" data-veil aria-hidden="true" />
       <div className="j-grain" aria-hidden="true" />
-      <Cursor />
       <Navigation />
       <aside className="j-hud" aria-hidden="true">
         <span className="j-hud__bar">

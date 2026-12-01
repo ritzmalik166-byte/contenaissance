@@ -5,7 +5,6 @@ import { isTouch, prefersReducedMotion } from '@/lib/user/gsap';
 import { useReveal } from './hooks';
 import Loader from './ui/Loader';
 import Navigation from './ui/Navigation';
-import Cursor from './ui/Cursor';
 import { EarthChapter, CloudsChapter, PadChapter, LaunchChapter, ShowreelChapter, WorldsChapter, GalaxyChapter, ToolsChapter, TrinityChapter, ClientsChapter, LogoChapter } from './Chapters';
 import { Blog, Footer } from './Closing';
 import { projects, tools } from '@/lib/journey/data';
@@ -50,7 +49,6 @@ export default function Journey({ posts = [] }) {
       <div className="j-veil" data-veil aria-hidden="true" />
       <div className="j-grain" aria-hidden="true" />
       <Loader onDone={onDone} />
-      <Cursor />
       <Navigation />
       <aside className="j-hud" aria-hidden="true">
         <span className="j-hud__bar">

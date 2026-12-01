@@ -6,7 +6,6 @@ import Lenis from 'lenis';
 import { gsap, ScrollTrigger, prefersReducedMotion } from '@/lib/user/gsap';
 import { announceReady } from '@/lib/user/ready';
 import { SiteNav, SiteFooter } from './journey/ui/SiteChrome';
-import Cursor from './Cursor';
 import VideoModal from './VideoModal';
 import PageTransition from './PageTransition';
 import Motion from './Motion';
@@ -54,15 +53,14 @@ export default function Shell({ children }) {
     return () => clearTimeout(id);
   }, [pathname]);
 
-  // These pages are immersive WebGL journeys with their own navigation,
-  // cursor and footer (components/journey), so the standard chrome steps aside.
+  // These pages are immersive WebGL journeys with their own navigation
+  // and footer (components/journey), so the standard chrome steps aside.
   const immersive = IMMERSIVE.has(pathname);
 
   return (
     <>
       <PageTransition />
       <Motion />
-      {!immersive && <Cursor />}
       {/* one nav + footer across the site: the journey ones (the immersive pages render their own) */}
       {!immersive && <SiteNav />}
       <main>{children}</main>

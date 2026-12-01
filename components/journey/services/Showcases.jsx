@@ -313,132 +313,18 @@ function NetworkShow({ live }) {
   );
 }
 
-/* 01 · AI brand films — a planetary ring round Mars itself. It is pinned by the
-   engine to the planet's centre and sized from its on-screen radius (--r), so it
-   always wraps the world. The ring is a continuous film band (frames + sprockets)
-   on a tilted orbit with a glowing orange orbit line; only the half in front of
-   the planet faces us (the back half is hidden behind the world). It spins
-   slowly and turns further with the scroll (--p). Click any frame to play it */
-const RING_N = 17; // frame count: wide enough to read each thumbnail, many enough for a smooth curve
-/** one layer of the ring: 'front' shows the picture side (the near half faces us),
-    'back' shows the film's inner side (only the far half faces us) */
-function RingLayer({ side, live }) {
-  const R = media.filmReel;
-  return (
-    <div className="sv-r3__space">
-      <div className="sv-r3__tilt">
-        <div className="sv-r3__spin">
-          <div className="sv-r3__band">
-            {Array.from({ length: RING_N }, (_, i) => {
-              const m = R[i % R.length];
-              if (side === 'back') {
-                return (
-                  <span key={i} className="sv-r3__seg sv-r3__seg--back" data-k={i} style={{ '--i': i, '--d': i <= RING_N / 2 ? i : i - RING_N }} aria-hidden="true">
-                    <span className="sv-r3__face sv-r3__face--in">
-                      <img src={m.poster} alt="" loading="lazy" decoding="async" />
-                    </span>
-                  </span>
-                );
-              }
-              return (
-                <button key={i} type="button" className="sv-r3__seg" data-k={i} style={{ '--i': i, '--d': i <= RING_N / 2 ? i : i - RING_N }} onClick={() => openVideo(m.full, m.poster)} data-cursor="PLAY" aria-label={`Play film ${(i % R.length) + 1}`} tabIndex={i < R.length ? 0 : -1}>
-                  <span className="sv-r3__face sv-r3__face--out">
-                    <span className="sv-r3__pic">
-                      <img src={m.poster} alt="" loading="lazy" decoding="async" />
-                      <span className="sv-play" aria-hidden="true" />
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* 01 · AI brand films — a Saturn-style ring of film round Mars. Pinned by the
-   engine to the planet's centre and sized from its on-screen radius (--r).
-   Two layers share one orbit: the far half (the film's inner side) is drawn
-   behind and masked out where the planet's disc is, the near half (the
-   pictures) passes in front; a soft shadow of the ring falls on the planet.
-   It spins slowly and turns further with the scroll (--p). Click a frame */
-export function FilmRing({ live }) {
+/* 01 · AI brand films — the slate for the reels that orbit Mars in 3D
+   (lib/journey/film-orbit.js): a running record counter and how to play one */
+export function FilmMeta({ live }) {
   const t = useTicker(live, 1000, 24);
-  const root = useRef(null);
-  const [formed, setFormed] = useState(false);
-
-  /* entrance: the cards come in one behind another along the ring's front tangent
-     (a straight line from beyond the right edge of the screen), and each one turns
-     onto the elliptical orbit as it reaches the front of the planet — so the first
-     cards are already curving round Mars while the last are still sliding in.
-     Card k travels ψ = h − k·step along the path: ψ < 0 is the straight entry
-     line (x = −ψ·R in front of the planet), ψ ≥ 0 is the orbit (rotateY(−ψ)).
-     At the end every card lands exactly on its ring slot (rotateY(k·step)) and
-     the CSS ring takes over (spin, scroll turn). */
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return undefined;
-    const segs = [...el.querySelectorAll('.sv-r3__seg')];
-    if (!live) {
-      setFormed(false);
-      return undefined;
-    }
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
-      setFormed(true);
-      return undefined;
-    }
-    const anchor = el.closest('[data-anchor]');
-    const r = parseFloat(getComputedStyle(anchor || el).getPropertyValue('--r')) || 300;
-    const R = r * 1.34; // same as --R in the CSS
-    const step = (Math.PI * 2) / RING_N;
-    const end = RING_N * step; // card k ends at ψ = (N − k)·step ≡ its slot k·step
-    const start = -(window.innerWidth * 0.9) / R; // card 0 starts beyond the right edge
-    const D = 3600;
-    const ease = (x) => 1 - Math.pow(1 - x, 3);
-    const place = (h) => {
-      for (const sg of segs) {
-        const k = Number(sg.dataset.k);
-        const psi = h - k * step;
-        sg.style.transform =
-          psi < 0
-            ? `translate(-50%, -50%) translate3d(${(-psi * R).toFixed(1)}px, 0, ${R.toFixed(1)}px)`
-            : `translate(-50%, -50%) rotateY(${(-psi).toFixed(4)}rad) translateZ(${R.toFixed(1)}px)`;
-      }
-    };
-    setFormed(false);
-    place(start);
-    let raf = 0;
-    const t0 = performance.now() + 150;
-    const tick = (now) => {
-      const x = Math.min(1, Math.max(0, (now - t0) / D));
-      place(start + (end - start) * ease(x));
-      if (x < 1) raf = requestAnimationFrame(tick);
-      else {
-        for (const sg of segs) sg.style.transform = '';
-        setFormed(true);
-      }
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [live]);
-
   return (
-    <div ref={root} className={`sv-r3${formed ? ' is-formed' : ''}`}>
-      <p className="sv-r3__meta ij-mono" aria-hidden="true">
-        <i className="sv-rec" /> REC <span>{tc(t)}</span>
-        <span>2.39 : 1</span>
-        <span>Contenaissance / AI Brand Films</span>
+    <div className="sv-fo__in">
+      <p className="ij-mono">
+        <i className="sv-rec" aria-hidden="true" /> REC <span>{tc(t)}</span> <span>2.39 : 1</span>
       </p>
-      <div className="sv-r3__layer sv-r3__layer--back" aria-hidden="true">
-        <RingLayer side="back" live={live} />
-      </div>
-      <span className="sv-r3__shade" aria-hidden="true" />
-      <div className="sv-r3__layer sv-r3__layer--front">
-        <RingLayer side="front" live={live} />
-      </div>
+      <p className="sv-fo__hint">
+        {media.filmReel.length} brand films in orbit <span aria-hidden="true">·</span> <b>Click a frame to play</b>
+      </p>
     </div>
   );
 }

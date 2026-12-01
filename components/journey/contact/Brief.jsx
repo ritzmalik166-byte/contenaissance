@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Kicker } from '../ui/Text';
 import { SOCIAL } from '../Closing';
 import useEnquiry from './useEnquiry';
@@ -11,6 +11,10 @@ import { brief, direct, site, COUNTRIES, SERVICES, BUDGETS, MESSAGE_MAX, emailEr
    the camera holds still behind (open space), so the form
    reads. Real fields, inline validation, the OTP check and
    the enquiry — then a live transmission status.
+   Fields are compact: a small caption above, and the whole
+   visible box is the control. A tick marks each field done,
+   a meter counts the required ones, and the form rises in
+   field by field as it comes into view.
 ===================================================== */
 
 const EMPTY = { name: '', email: '', country: 'India', phone: '', company: '', service: '', budget: '', message: '' };
@@ -26,16 +30,19 @@ const Glyph = ({ d }) => (
   </svg>
 );
 
-/** a boxed field: the label sits inside the frame, above the control */
-function Field({ id, label, required, optional, error, wide, children }) {
+/** a field: the caption sits above; the box is the control itself (clicking anywhere in it focuses it) */
+function Field({ id, label, required, optional, error, wide, done, select, i = 0, children }) {
   return (
-    <div className={`lp-field${error ? ' is-error' : ''}${wide ? ' lp-field--wide' : ''}`}>
-      <label htmlFor={id}>
+    <div className={`lp-field${error ? ' is-error' : ''}${done ? ' is-done' : ''}${wide ? ' lp-field--wide' : ''}${select ? ' lp-field--select' : ''}`} style={{ '--i': i }}>
+      <label className="lp-field__label" htmlFor={id}>
         {label}
         {required && <span aria-hidden="true"> *</span>}
         {optional && <em> (optional)</em>}
       </label>
-      {children}
+      <div className="lp-field__box">
+        {children}
+        <i className="lp-field__tick" aria-hidden="true" />
+      </div>
       {error && (
         <p className="lp-field__error" id={`${id}-err`} role="alert">
           <span aria-hidden="true">⚠</span> {error}
@@ -151,6 +158,37 @@ export default function Brief() {
   const { status, error, send, verify, cancel, target, setStatus } = useEnquiry();
   const busy = status === 'sending' || status === 'verifying';
   const country = COUNTRIES.find((c) => c.id === v.country) || COUNTRIES[0];
+  // live: which required fields are already good (regardless of touch), for the ticks and the meter
+  const live = validate(v);
+  const ok = (k) => !live[k] && !!String(v[k]).trim();
+  const REQUIRED = ['name', 'email', 'phone', 'service'];
+  const done = REQUIRED.filter(ok).length;
+
+  // the form rises in, field by field, when it comes into view (or after a moment regardless)
+  const form = useRef(null);
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    const el = form.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setArrived(true), { threshold: 0.12 });
+    io.observe(el);
+    const t = setTimeout(() => setArrived(true), 6000);
+    return () => {
+      io.disconnect();
+      clearTimeout(t);
+    };
+  }, []);
+  // "Begin your brief": once the scroll lands, the cursor is waiting in the first field
+  useEffect(() => {
+    const go = (e) => {
+      if (!e.target.closest?.('a[href="#brief"]')) return;
+      setTimeout(() => document.getElementById(id('name'))?.focus({ preventScroll: true }), 1600);
+    };
+    document.addEventListener('click', go);
+    return () => document.removeEventListener('click', go);
+    // id() is stable for the component's life
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const change = (k) => (e) => {
     const next = { ...v, [k]: e.target.value };
@@ -196,7 +234,7 @@ export default function Brief() {
         </header>
 
         <div className="lp-brief__grid">
-          <form className={`lp-form lp-form--${status}`} onSubmit={submit} noValidate aria-describedby={id('note')}>
+          <form ref={form} className={`lp-form lp-form--${status}${arrived ? ' is-in' : ''}`} onSubmit={submit} noValidate aria-describedby={id('note')}>
             <span className="lp-form__corners" aria-hidden="true">
               <i />
               <i />
@@ -211,6 +249,22 @@ export default function Brief() {
                 <i aria-hidden="true" /> {busy ? 'Transmitting' : 'Channel open'}
               </p>
             </div>
+            {status !== 'received' && (
+              <div className="lp-meter" aria-live="polite">
+                <p className="ij-mono">
+                  {done === REQUIRED.length ? (
+                    <b>Ready for launch</b>
+                  ) : (
+                    <>
+                      Required <b>{done}</b> / {REQUIRED.length}
+                    </>
+                  )}
+                </p>
+                <span className="lp-meter__bar" aria-hidden="true">
+                  <i style={{ transform: `scaleX(${done / REQUIRED.length})` }} />
+                </span>
+              </div>
+            )}
 
             {status === 'received' ? (
               <div className="lp-done" role="status">
@@ -225,13 +279,13 @@ export default function Brief() {
             ) : (
               <fieldset className="lp-form__fields" disabled={busy || status === 'otp'}>
                 <legend className="j-sr">Your project brief</legend>
-                <Field id={id('name')} label="Your name" required error={show('name')}>
+                <Field id={id('name')} label="Your name" required error={show('name')} done={ok('name')} i={0}>
                   <input id={id('name')} value={v.name} onChange={change('name')} onBlur={blur('name')} autoComplete="name" placeholder="Full name" {...aria('name')} />
                 </Field>
-                <Field id={id('email')} label="Email address" required error={show('email')}>
+                <Field id={id('email')} label="Email address" required error={show('email')} done={ok('email')} i={1}>
                   <input id={id('email')} type="email" value={v.email} onChange={change('email')} onBlur={blur('email')} autoComplete="email" placeholder="you@brand.com" {...aria('email')} />
                 </Field>
-                <Field id={id('phone')} label="Phone number" required error={show('phone')}>
+                <Field id={id('phone')} label="Phone number" required error={show('phone')} done={ok('phone')} i={2}>
                   <div className="lp-phone">
                     <select aria-label="Country" value={v.country} onChange={change('country')}>
                       {COUNTRIES.map((c) => (
@@ -243,10 +297,10 @@ export default function Brief() {
                     <input id={id('phone')} type="tel" value={v.phone} onChange={change('phone')} onBlur={blur('phone')} autoComplete="tel-national" inputMode="tel" placeholder={'0'.repeat(country.length)} {...aria('phone')} />
                   </div>
                 </Field>
-                <Field id={id('company')} label="Company / Brand name" optional>
+                <Field id={id('company')} label="Company / Brand name" optional done={!!v.company.trim()} i={3}>
                   <input id={id('company')} value={v.company} onChange={change('company')} autoComplete="organization" placeholder="Company / Brand name" />
                 </Field>
-                <Field id={id('service')} label="Service interested in" required error={show('service')}>
+                <Field id={id('service')} label="Service interested in" required error={show('service')} done={ok('service')} select i={4}>
                   <select id={id('service')} value={v.service} onChange={change('service')} onBlur={blur('service')} {...aria('service')}>
                     <option value="" disabled>
                       Select a service
@@ -256,7 +310,7 @@ export default function Brief() {
                     ))}
                   </select>
                 </Field>
-                <Field id={id('budget')} label="Project budget" optional>
+                <Field id={id('budget')} label="Project budget" optional done={!!v.budget} select i={5}>
                   <select id={id('budget')} value={v.budget} onChange={change('budget')}>
                     <option value="">Select a range</option>
                     {BUDGETS.map((b) => (
@@ -264,14 +318,14 @@ export default function Brief() {
                     ))}
                   </select>
                 </Field>
-                <Field id={id('message')} label="Tell us about your project" wide>
+                <Field id={id('message')} label="Tell us about your project" wide i={6}>
                   <textarea id={id('message')} rows={4} maxLength={MESSAGE_MAX} value={v.message} onChange={change('message')} placeholder="Goals, audience, timelines, references…" aria-describedby={id('count')} />
                   <span className="lp-count ij-mono" id={id('count')} aria-live="polite">
                     {v.message.length} / {MESSAGE_MAX}
                   </span>
                 </Field>
 
-                <div className="lp-picks lp-field--wide" role="group" aria-label="Quick pick a service">
+                <div className="lp-picks lp-field--wide" role="group" aria-label="Quick pick a service" style={{ '--i': 7 }}>
                   <p className="ij-mono">Quick pick</p>
                   <div>
                     {SERVICES.map((s) => (
@@ -292,7 +346,7 @@ export default function Brief() {
                   </div>
                 </div>
 
-                <div className="lp-field--wide">
+                <div className="lp-field--wide lp-submit" style={{ '--i': 8 }}>
                   <button type="submit" className="lp-launch" data-cursor="LAUNCH">
                     {busy ? 'Transmitting…' : 'Launch your enquiry'} <span aria-hidden="true">→</span>
                   </button>

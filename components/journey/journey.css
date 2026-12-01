@@ -563,77 +563,6 @@
   opacity: 0;
 }
 
-/* ---------- cursor ---------- */
-.m-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 300;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.m-cursor.is-active {
-  opacity: 1;
-}
-.m-cursor__dot {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: var(--gold);
-  transition: transform 0.3s var(--ease);
-}
-.m-cursor__ring {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  border: 1px solid rgba(233, 185, 73, 0.7);
-  border-radius: 50%;
-  opacity: 0;
-  scale: 0.3;
-  transition: opacity 0.35s, scale 0.6s var(--ease), width 0.5s var(--ease), height 0.5s var(--ease), margin 0.5s var(--ease), background 0.4s;
-}
-.m-cursor__ring span {
-  font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: #000;
-  opacity: 0;
-}
-.m-cursor.is-hover .m-cursor__ring {
-  opacity: 1;
-  scale: 1;
-}
-.m-cursor.is-label .m-cursor__ring {
-  width: 80px;
-  height: 80px;
-  margin: -40px 0 0 -40px;
-  background: var(--gold);
-}
-.m-cursor.is-label .m-cursor__ring span {
-  opacity: 1;
-}
-.m-cursor.is-label .m-cursor__dot {
-  transform: scale(0);
-}
-@media (hover: hover) and (pointer: fine) {
-  .journey.is-ready,
-  .journey.is-ready a,
-  .journey.is-ready button {
-    cursor: none;
-  }
-}
-@media (hover: none), (pointer: coarse) {
-  .m-cursor {
-    display: none;
-  }
-}
-
 /* ---------- BLOG ---------- */
 .m-blog {
   padding: 18vh 0;
@@ -2767,7 +2696,7 @@ html:has(.journey) .floating-contact {
 ===================================================== */
 .journey .m-btn,
 .journey .ij-explore,
-.journey .ms-more,
+.journey .pv-more,
 .journey .lp-ghost {
   gap: 14px;
   padding: 19px 30px;
@@ -2777,7 +2706,7 @@ html:has(.journey) .floating-contact {
 @media (max-width: 760px) {
   .journey .m-btn,
   .journey .ij-explore,
-  .journey .ms-more,
+  .journey .pv-more,
   .journey .lp-ghost {
     padding: 16px 24px;
     font-size: 11px;
