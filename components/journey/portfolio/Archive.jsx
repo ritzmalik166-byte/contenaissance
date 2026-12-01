@@ -5,7 +5,7 @@ import { openVideo } from '@/components/VideoModal';
 import LiveVideo from '../ui/LiveVideo';
 import Orbit from './Orbit';
 import { useTilt, useInView } from './tilt';
-import { missions, archive, archiveCopy, CATEGORIES } from '@/lib/journey/portfolio-data';
+import { archive, archiveCopy, CATEGORIES } from '@/lib/journey/portfolio-data';
 
 /* =====================================================
    THE MISSION ARCHIVE. An ordinary (non-sticky) section
@@ -83,13 +83,12 @@ export default function Archive() {
   const [shown, setShown] = useState(PAGE);
   const [view, setView] = useState('grid');
 
-  // the grid lists the archive below the featured three; the orbit carries every mission
-  const source = view === 'grid' ? archive : missions;
+  // grid and orbit show the same archive, in the same order
   const list = useMemo(() => {
-    const l = filter === 'all' ? source : source.filter((m) => m.cat === filter);
+    const l = filter === 'all' ? archive : archive.filter((m) => m.cat === filter);
     // codes are the archive index: CT-01 is the most recent
     return newest ? l : [...l].reverse();
-  }, [filter, newest, source]);
+  }, [filter, newest]);
   const visible = view === 'grid' ? list.slice(0, shown) : list;
   const pick = (id) => {
     setFilter(id);
