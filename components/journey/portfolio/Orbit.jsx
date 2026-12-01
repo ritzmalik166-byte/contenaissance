@@ -221,7 +221,7 @@ export default function Orbit({ list }) {
         </button>
         <div key={m.code} className="pv-orbit__text">
           <p className="ij-mono">
-            {m.code} <span>·</span> {m.category} <span>·</span> {String(front + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
+            {m.code} <span>·</span> {m.category}
           </p>
           <h3>{m.title}</h3>
           <p>{m.summary}</p>

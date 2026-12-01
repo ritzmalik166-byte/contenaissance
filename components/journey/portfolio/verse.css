@@ -1368,9 +1368,12 @@ figure.pv-tile__card { cursor: default; }
 @media (min-width: 600px) and (max-width: 1199px) and (max-aspect-ratio: 17/20) {
   .pv-hero__title { font-size: clamp(64px, 10vw, 104px); }
   .pv-hero__sub { font-size: 18px; max-width: 46ch; }
+  /* the stats sit under the copy, clear of the frame corners and the HUD */
+  .pv-hero__copy { top: 58%; }
+  .pv-stats { gap: 48px; margin-top: 32px; }
+  .pv-stats b { font-size: 34px; }
   .pv-stats span { font-size: 10px; letter-spacing: 0.22em; }
-  .pv-frame,
-  .pv-readout { display: block; }
+  .pv-frame { display: block; }
   .pv-mission__media,
   .pv-mission--media-left .pv-mission__media,
   .pv-mission--media-right .pv-mission__media { top: var(--mt); }
