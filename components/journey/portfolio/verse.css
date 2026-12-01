@@ -1257,14 +1257,15 @@ figure.pv-tile__card { cursor: default; }
   .pv-tag--planet { font-size: 9px; letter-spacing: 0.16em; }
   .pv-tag--planet small { display: none; }
 
-  /* media on top, copy right below it; --mw = the media's width (capped on tablets) */
+  /* planet in the top band, media under it, copy right below; --mw = the media's width, --mt = its top */
   .pv-mission {
-    --mw: min(calc(100vw - 2 * var(--pad)), 680px);
+    --mw: min(calc((100vw - 2 * var(--pad)) * 0.86), 560px);
+    --mt: 37vh;
   }
   .pv-mission__media,
   .pv-mission--media-left .pv-mission__media,
   .pv-mission--media-right .pv-mission__media {
-    top: 12vh;
+    top: var(--mt);
     right: auto;
     left: calc(50% - var(--mw) / 2);
     width: var(--mw);
@@ -1282,7 +1283,7 @@ figure.pv-tile__card { cursor: default; }
   .pv-mission--media-left .pv-mission__copy,
   .pv-mission--media-right .pv-mission__copy {
     /* media height = width × 9.4 / 16 */
-    top: calc(12vh + var(--mw) * 0.5875 + 30px);
+    top: calc(var(--mt) + var(--mw) * 0.5875 + 26px);
     right: auto;
     bottom: auto;
     left: calc(50% - var(--mw) / 2);
@@ -1349,6 +1350,8 @@ figure.pv-tile__card { cursor: default; }
     overflow: hidden;
   }
   .pv-mission__num { font-size: 96px; }
+  .pv-mission { --mt: 35vh; }
+  .pv-mission__cat { display: none; }
   .pv-mission .ij-explore { margin-top: 4px; }
   .pv .j-hud { display: none; }
 }
@@ -1370,12 +1373,13 @@ figure.pv-tile__card { cursor: default; }
   .pv-readout { display: block; }
   .pv-mission__media,
   .pv-mission--media-left .pv-mission__media,
-  .pv-mission--media-right .pv-mission__media { top: 14vh; }
+  .pv-mission--media-right .pv-mission__media { top: var(--mt); }
+  .pv-mission { --mw: min(62vw, 480px); --mt: 35vh; }
   .pv-mission__copy,
   .pv-mission--media-left .pv-mission__copy,
-  .pv-mission--media-right .pv-mission__copy { top: calc(14vh + var(--mw) * 0.5875 + 44px); }
+  .pv-mission--media-right .pv-mission__copy { top: calc(var(--mt) + var(--mw) * 0.5875 + 36px); }
   .pv-mission__body { font-size: 17px; }
-  .pv-mission__meta { display: flex; }
+  .pv-mission__meta { display: none; }
   .pv-mission__num { font-size: 180px; }
   .pv-screen__hint { display: block; }
   .pv-tag--planet small { display: block; }
@@ -1444,4 +1448,20 @@ figure.pv-tile__card { cursor: default; }
   .pv-mission__title { font-size: clamp(72px, 3.8vw, 104px); }
   .pv-mission__body { font-size: 19px; }
   .pv-grid { grid-auto-rows: 200px; gap: 28px; }
+}
+
+/* phones: the chapter HUD collides with the mission copy, so it goes; the copy gets the room */
+@media (max-width: 760px) {
+  .pv .j-hud { display: none; }
+  .pv-mission__body {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  .pv-mission { --mt: 33vh; --mw: min(calc((100vw - 2 * var(--pad)) * 0.8), 520px); }
+  .pv-mission__cat { display: none; }
+  .pv-mission__body { -webkit-line-clamp: 2; }
 }

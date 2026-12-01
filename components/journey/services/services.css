@@ -2420,3 +2420,45 @@ button.sv-phone__screen {
     font-size: 19px;
   }
 }
+
+/* phones: the hero uses the full width, the title stays clear of the nav and the intro stays short */
+@media (max-width: 760px) {
+  .sv-hero {
+    right: var(--pad);
+    max-width: none;
+    bottom: max(7vh, 40px);
+  }
+  .sv-hero__title {
+    font-size: clamp(32px, 10vw, 48px);
+    line-height: 1.02;
+  }
+  .sv-hero__sub {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 16px;
+    font-size: 14.5px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+  .sv-hero__cta {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .sv-hero__title { font-size: clamp(28px, 8.8vw, 40px); }
+  .sv-hero__sub { -webkit-line-clamp: 3; }
+}
+/* short phones: the process list and the service lists need the room */
+@media (max-width: 760px) and (max-height: 760px) {
+  .sv-process__head .j-lead,
+  .sv-arc p,
+  .sv-caps {
+    display: none;
+  }
+  .sv-arc ol {
+    gap: 10px;
+  }
+  .sv-panel__body {
+    -webkit-line-clamp: 3;
+  }
+}

@@ -1211,3 +1211,33 @@
     min-height: 56px;
   }
 }
+
+/* phones: one map box — the real map fades in over the drawn one (not stacked under it),
+   and the pin's label reads to the left of the pin so the narrow crop never cuts it */
+@media (max-width: 760px) {
+  .lp-view .lp-map--real {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 300px;
+  }
+  .lp-map__label {
+    text-anchor: end;
+    transform: translateX(-36px);
+  }
+  .lp-coords__readout {
+    margin-top: 12px;
+    white-space: normal;
+  }
+}
+
+/* phones: no empty screen between the brief (ends on "Channel open") and the map section */
+@media (max-width: 760px) {
+  .lp-brief {
+    padding-bottom: 6vh;
+  }
+  .lp-coords {
+    padding-top: 6vh;
+  }
+}
