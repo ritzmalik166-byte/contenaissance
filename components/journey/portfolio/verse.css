@@ -306,6 +306,14 @@
 .pv-screen__frame:hover video {
   transform: scale(1.06);
 }
+/* vertical films: the first poster becomes a blurred backdrop, the film itself sits whole in the middle */
+.pv-screen__frame.is-portrait img:first-child {
+  filter: blur(22px) brightness(0.45) saturate(1.2);
+}
+.pv-screen__frame.is-portrait .pv-screen__whole,
+.pv-screen__frame.is-portrait video {
+  object-fit: contain;
+}
 .pv-screen__scan {
   position: absolute;
   inset: 0;
@@ -389,6 +397,11 @@
   height: 6px;
   border-radius: 50%;
   background: #ff5a4a;
+  opacity: 0.35;
+}
+/* REC only blinks while the preview is actually rolling */
+.pv-screen__code.is-live i {
+  opacity: 1;
   box-shadow: 0 0 8px #ff5a4a;
   animation: pv-blink 1.2s steps(1) infinite;
 }

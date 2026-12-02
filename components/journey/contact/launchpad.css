@@ -956,6 +956,21 @@
   gap: 14px;
   background: var(--gold-2);
 }
+/* always on screen: the embed's own "Open in Maps" only shows once the real map fades in, under this card */
+.lp-card__alt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(233, 185, 73, 0.45);
+  color: var(--gold);
+  font: 500 11px/1 var(--font-body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: border-color 0.3s;
+}
+.lp-card__alt:hover { border-color: var(--gold); }
 
 /* =====================================================
    04 · END OF TRANSMISSION

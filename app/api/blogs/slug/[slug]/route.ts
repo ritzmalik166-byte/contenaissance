@@ -15,7 +15,7 @@ export async function GET(_request: Request, context: RouteContext) {
     const { slug } = await context.params;
 
     const blog = await queryOne<BlogWithAuthor>(
-      `SELECT b.*, u.name AS author_name, u.email AS author_email
+      `SELECT b.*, COALESCE(b.author_name, u.name) AS author_name, u.email AS author_email
        FROM blogs b
        LEFT JOIN users u ON u.id = b.author_id
        WHERE b.slug = ? AND b.status = 'published'

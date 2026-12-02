@@ -643,3 +643,87 @@
   scrollbar-width: thin;
   scrollbar-color: var(--career-gold) #222;
 }
+
+
+/* VALIDATION, SELECTED FILE, SUCCESS */
+
+.career-field-error {
+  margin-top: 7px;
+  color: #ff6464;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.career-field input[aria-invalid="true"],
+.career-field textarea[aria-invalid="true"] {
+  border-color: #ff6464;
+}
+
+.career-upload:focus-visible {
+  outline: 2px solid var(--career-gold);
+  outline-offset: 2px;
+}
+
+.career-upload.has-file {
+  border-style: solid;
+  border-color: #35c979;
+}
+
+.career-upload.has-file .career-upload-icon {
+  background: #35c979;
+}
+
+.career-upload strong {
+  overflow-wrap: anywhere;
+}
+
+.career-success {
+  padding: 48px 28px;
+  border: 1px solid rgba(53, 201, 121, 0.45);
+  border-radius: 12px;
+  background: rgba(53, 201, 121, 0.06);
+  text-align: center;
+  outline: none;
+}
+
+.career-success-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: #35c979;
+  color: #090909;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.career-success h3 {
+  margin-bottom: 10px;
+  color: var(--career-text);
+  font-size: 24px;
+}
+
+.career-success p {
+  max-width: 420px;
+  margin: 0 auto 24px;
+  color: var(--career-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.career-success button {
+  padding: 12px 22px;
+  border: 1px solid var(--career-gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--career-gold-light);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.career-success button:hover {
+  background: rgba(213, 165, 44, 0.12);
+}

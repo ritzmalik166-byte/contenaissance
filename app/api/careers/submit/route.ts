@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import { query } from "@/lib/mysql";
 import { Buffer } from "node:buffer";
+import { isValidEmail, isValidName, phoneError } from "@/lib/journey/contact-data";
 
 export async function POST(req: Request) {
   try {
@@ -26,6 +27,16 @@ export async function POST(req: Request) {
         { error: "Please provide valid application details and resume." },
         { status: 400 }
       );
+    }
+
+    if (!isValidName(name)) {
+      return NextResponse.json({ error: "Name can only contain letters and spaces." }, { status: 400 });
+    }
+    if (!isValidEmail(email)) {
+      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+    }
+    if (phoneError(phone, "India")) {
+      return NextResponse.json({ error: "Please enter a valid 10-digit mobile number." }, { status: 400 });
     }
 
     if (resumeFile.size > 10 * 1024 * 1024) {

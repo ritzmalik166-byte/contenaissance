@@ -142,6 +142,15 @@ export function MissionChapter({ m, k }) {
   const step = useJStep(ref, 0);
   const active = useJActive(ref);
   const [hover, setHover] = useState(false);
+  // most films are vertical (9:16); in this 16:9 screen they are shown whole over a blurred copy
+  // of the poster instead of being cropped to a blurry, zoomed-in strip
+  const poster = useRef(null);
+  const [portrait, setPortrait] = useState(false);
+  const measure = () => {
+    const img = poster.current;
+    if (img?.naturalWidth) setPortrait(img.naturalHeight > img.naturalWidth);
+  };
+  useEffect(measure, []);
   useTilt(tilt, { max: 7 });
   const on = step >= 1;
   const side = k % 2 === 0 ? 'media-left' : 'media-right';
@@ -166,7 +175,7 @@ export function MissionChapter({ m, k }) {
             <span className="pv-screen__shadow" aria-hidden="true" />
             <button
               type="button"
-              className="pv-screen__frame"
+              className={`pv-screen__frame${portrait ? ' is-portrait' : ''}${live ? ' is-live' : ''}`}
               onClick={play}
               onPointerEnter={() => setHover(true)}
               onPointerLeave={() => setHover(false)}
@@ -174,7 +183,8 @@ export function MissionChapter({ m, k }) {
               onBlur={() => setHover(false)}
               aria-label={`Play ${m.title}`}
             >
-              <img src={m.poster} alt="" loading="lazy" decoding="async" />
+              <img ref={poster} src={m.poster} alt="" loading="lazy" decoding="async" onLoad={measure} />
+              {portrait && <img className="pv-screen__whole" src={m.poster} alt="" loading="lazy" decoding="async" />}
               {m.preview && <LiveVideo src={m.preview} poster={m.poster} live={live} progressRef={bar} />}
               <span className="pv-screen__scan" aria-hidden="true" />
               <span className="pv-screen__glare" aria-hidden="true" />
@@ -188,7 +198,7 @@ export function MissionChapter({ m, k }) {
               <i />
               <i />
             </span>
-            <span className="pv-screen__code" aria-hidden="true">
+            <span className={`pv-screen__code${live ? ' is-live' : ''}`} aria-hidden="true">
               {m.code} <span>·</span> REC
               <i />
             </span>

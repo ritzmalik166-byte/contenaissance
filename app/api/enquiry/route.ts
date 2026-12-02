@@ -1,6 +1,7 @@
 import { sendTelegramMessage } from "@/helper/telegram";
 import { jsonError, jsonServerError, jsonSuccess } from "@/lib/api-response";
 import { query, queryOne } from "@/lib/db";
+import { isValidEmail, isValidName } from "@/lib/journey/contact-data";
 
 type EnquiryType = "contact" | "footer";
 
@@ -63,10 +64,16 @@ export async function POST(request: Request) {
     if (!email) {
       return jsonError("Email is required");
     }
+    if (!isValidEmail(email)) {
+      return jsonError("Please enter a valid email address");
+    }
 
     if (type === "contact") {
       if (!body.fullName?.trim() || !body.subject?.trim() || !body.message?.trim()) {
         return jsonError("Name, service, and message are required");
+      }
+      if (!isValidName(body.fullName)) {
+        return jsonError("Please enter a valid name (letters and spaces only)");
       }
     }
 

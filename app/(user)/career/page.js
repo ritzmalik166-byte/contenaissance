@@ -1,8 +1,36 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { nameError, emailError, phoneError, localDigits } from "@/lib/journey/contact-data";
 import "./career.css";
+
+const MAX_RESUME = 10 * 1024 * 1024;
+const RESUME_EXT = /\.(pdf|docx?)$/i;
+
+function validate(form) {
+  const get = (k) => String(form.elements[k]?.value ?? "");
+  const e = {};
+  const nm = nameError(get("name"));
+  if (nm) e.name = nm;
+  const em = emailError(get("email"));
+  if (em) e.email = em;
+  const ph = phoneError(get("phone"), "India");
+  if (ph) e.phone = get("phone").trim() ? "Please enter a valid 10-digit mobile number." : ph;
+  const file = form.elements.resume?.files?.[0];
+  if (!file) e.resume = "Please upload your resume.";
+  else if (!RESUME_EXT.test(file.name)) e.resume = "Only PDF, DOC or DOCX files are allowed.";
+  else if (file.size > MAX_RESUME) e.resume = "Resume too large. Maximum size is 10 MB.";
+  if (!get("coverLetter").trim()) e.coverLetter = "Please tell us a little about yourself.";
+  return e;
+}
+
+const FieldError = ({ id, msg }) =>
+  msg ? (
+    <p className="career-field-error" id={id} role="alert">
+      {msg}
+    </p>
+  ) : null;
 
 const jobs = [
   "Full Stack Developer",
@@ -28,6 +56,19 @@ export default function CareerPage() {
   const [messageType, setMessageType] = useState("");
   const [positionOpen, setPositionOpen] = useState(false);
   const [selectedJob, setSelectedJob] = useState("");
+  const [resumeName, setResumeName] = useState("");
+  const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+  const successRef = useRef(null);
+
+  const clearError = (k) =>
+    errors[k] &&
+    setErrors((prev) => {
+      const next = { ...prev };
+      delete next[k];
+      return next;
+    });
+  const invalid = (k) => (errors[k] ? { "aria-invalid": true, "aria-describedby": `${k}-err` } : {});
 
   // Handle mouse wheel scrolling inside the dropdown
 const handleDropdownWheel = (event) => {
@@ -43,14 +84,20 @@ const handleDropdownWheel = (event) => {
 const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (!selectedJob) {
-      setMessage("Please choose a position.");
-      setMessageType("error");
+    const form = event.currentTarget;
+    const errs = validate(form);
+    if (!selectedJob) errs.jobId = "Please choose a position.";
+    setErrors(errs);
+    if (Object.keys(errs).length) {
+      setMessage("");
+      const first = Object.keys(errs)[0];
+      form.querySelector(first === "jobId" ? "#position" : first === "resume" ? ".career-upload" : `[name="${first}"]`)?.focus();
       return;
     }
 
-    const form = event.currentTarget;
     const formData = new FormData(form);
+    formData.set("name", String(formData.get("name")).trim().replace(/\s+/g, " "));
+    formData.set("phone", localDigits(String(formData.get("phone")), "India"));
 
     setSubmitting(true);
     setMessage("");
@@ -69,15 +116,19 @@ const handleSubmit = async (event) => {
         );
       }
 
-      setMessage(
-        "Thank you! Your application has been submitted successfully."
-      );
-
-      setMessageType("success");
-
+      setMessage("");
       form.reset();
       setSelectedJob("");
+      setResumeName("");
       setPositionOpen(false);
+      setSubmitted(true);
+      requestAnimationFrame(() => {
+        const el = successRef.current;
+        if (!el) return;
+        if (window.__lenis) window.__lenis.scrollTo(el, { offset: -120, duration: 1 });
+        else el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.focus({ preventScroll: true });
+      });
 
     } catch (error) {
       setMessage(
@@ -163,9 +214,23 @@ const handleSubmit = async (event) => {
             </p>
           </div>
 
+          {submitted ? (
+            <div className="career-success" ref={successRef} tabIndex={-1} role="status" aria-live="polite">
+              <span className="career-success-icon" aria-hidden="true">✓</span>
+              <h3>Application submitted!</h3>
+              <p>
+                Thank you for applying. Our hiring team will review your
+                profile and get back to you if there is a match.
+              </p>
+              <button type="button" onClick={() => setSubmitted(false)}>
+                Submit another application
+              </button>
+            </div>
+          ) : (
           <form
             className="career-form"
             onSubmit={handleSubmit}
+            noValidate
           >
             <div className="career-form-grid">
 
@@ -181,8 +246,13 @@ const handleSubmit = async (event) => {
                   type="text"
                   name="name"
                   placeholder="Enter your full name"
+                  autoComplete="name"
+                  maxLength={60}
+                  onChange={() => clearError("name")}
                   required
+                  {...invalid("name")}
                 />
+                <FieldError id="name-err" msg={errors.name} />
               </div>
 
               {/* EMAIL */}
@@ -197,8 +267,12 @@ const handleSubmit = async (event) => {
                   type="email"
                   name="email"
                   placeholder="Enter your email address"
+                  autoComplete="email"
+                  onChange={() => clearError("email")}
                   required
+                  {...invalid("email")}
                 />
+                <FieldError id="email-err" msg={errors.email} />
               </div>
 
               {/* PHONE */}
@@ -212,9 +286,18 @@ const handleSubmit = async (event) => {
                   id="phone"
                   type="tel"
                   name="phone"
-                  placeholder="Enter your phone number"
+                  placeholder="10-digit mobile number"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  maxLength={10}
+                  onChange={(e) => {
+                    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10);
+                    clearError("phone");
+                  }}
                   required
+                  {...invalid("phone")}
                 />
+                <FieldError id="phone-err" msg={errors.phone} />
               </div>
 
               {/* CUSTOM POSITION DROPDOWN */}
@@ -275,6 +358,7 @@ const handleSubmit = async (event) => {
                           onClick={() => {
                             setSelectedJob(job);
                             setPositionOpen(false);
+                            clearError("jobId");
                           }}
                         >
                           {job}
@@ -284,6 +368,7 @@ const handleSubmit = async (event) => {
                   )}
 
                 </div>
+                <FieldError id="jobId-err" msg={errors.jobId} />
               </div>
 
             </div>
@@ -297,18 +382,27 @@ const handleSubmit = async (event) => {
               </label>
 
               <label
-                className="career-upload"
+                className={`career-upload${resumeName ? " has-file" : ""}`}
                 htmlFor="resume"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    document.getElementById("resume")?.click();
+                  }
+                }}
               >
-                <span className="career-upload-icon">
-                  ↑
+                <span className="career-upload-icon" aria-hidden="true">
+                  {resumeName ? "✓" : "↑"}
                 </span>
 
                 <span>
-                  <strong>Upload your resume</strong>
+                  <strong>{resumeName || "Upload your resume"}</strong>
 
                   <small>
-                    PDF, DOC or DOCX · Maximum 10 MB
+                    {resumeName
+                      ? "File selected · Click to change"
+                      : "PDF, DOC or DOCX · Maximum 10 MB"}
                   </small>
                 </span>
               </label>
@@ -320,7 +414,13 @@ const handleSubmit = async (event) => {
                 name="resume"
                 accept=".pdf,.doc,.docx"
                 required
+                onChange={(e) => {
+                  setResumeName(e.target.files?.[0]?.name || "");
+                  clearError("resume");
+                }}
+                {...invalid("resume")}
               />
+              <FieldError id="resume-err" msg={errors.resume} />
 
             </div>
 
@@ -337,8 +437,11 @@ const handleSubmit = async (event) => {
                 name="coverLetter"
                 placeholder="Tell us about your experience, skills and what you bring to the team..."
                 rows={4}
+                onChange={() => clearError("coverLetter")}
                 required
+                {...invalid("coverLetter")}
               />
+              <FieldError id="coverLetter-err" msg={errors.coverLetter} />
 
             </div>
 
@@ -377,6 +480,7 @@ const handleSubmit = async (event) => {
             )}
 
           </form>
+          )}
 
         </section>
 

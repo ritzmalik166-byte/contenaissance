@@ -4,7 +4,7 @@ import { useState } from 'react';
 import BaseMap from './BaseMap';
 import Button from '../ui/Button';
 import { Kicker } from '../ui/Text';
-import { hero, coords, finale, site, BASE, directionsUrl, mapEmbedUrl } from '@/lib/journey/contact-data';
+import { hero, coords, finale, site, BASE, directionsUrl, mapsUrl, mapEmbedUrl } from '@/lib/journey/contact-data';
 
 /* =====================================================
    The HTML layer of the contact journey (Chapter 04 · The
@@ -100,6 +100,9 @@ export function CoordsChapter() {
             <address>{BASE.address}</address>
             <a className="lp-card__go" href={directionsUrl} target="_blank" rel="noopener noreferrer" data-cursor="ROUTE">
               Get directions <span aria-hidden="true">→</span>
+            </a>
+            <a className="lp-card__alt" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+              Open in Maps <span aria-hidden="true">↗</span>
             </a>
           </div>
         </div>

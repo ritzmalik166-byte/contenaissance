@@ -137,7 +137,7 @@ export default function Article({ post, next, related = [] }) {
             <div className="art__cover">
               <img
                 src={post.image || '/images/logo-600.webp'}
-                alt={post.title || ''} x
+                alt={post.title || ''}
               />
             </div>
             {post.excerpt && (

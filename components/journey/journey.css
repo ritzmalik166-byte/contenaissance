@@ -1174,6 +1174,25 @@
     justify-self: center;
   }
 }
+/* small phones (iPhone SE): at full size the label wraps, so the pill becomes a
+   full-width button with a slightly smaller one-line label, instead of a tall wrapped blob */
+@media (max-width: 420px) {
+  .m-footer .m-orbit__btn {
+    justify-self: stretch;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 14px;
+    font-size: clamp(12px, 3.5vw, 14px);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 340px) {
+  .m-footer .m-orbit__btn {
+    padding: 13px 10px;
+    font-size: 11.5px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .m-orbit__rings b {
     animation: none;

@@ -1,5 +1,6 @@
 
 import { NextRequest, NextResponse } from 'next/server';
+import { isValidEmail, isValidName } from '@/lib/journey/contact-data';
 
 export const runtime = 'nodejs';
 
@@ -20,6 +21,13 @@ export async function POST(request: NextRequest) {
         { error: 'Name, email, service, and message are required.' },
         { status: 400 }
       );
+    }
+
+    if (!isValidName(body.fullName)) {
+      return NextResponse.json({ error: 'Name can only contain letters and spaces.' }, { status: 400 });
+    }
+    if (!isValidEmail(body.email)) {
+      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 });
     }
 
     const upstream = await fetch(LIVE_ENQUIRY_API, {

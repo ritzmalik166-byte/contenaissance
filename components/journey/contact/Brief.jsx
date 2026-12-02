@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Kicker } from '../ui/Text';
 import { SOCIAL } from '../Closing';
 import useEnquiry from './useEnquiry';
-import { brief, direct, site, COUNTRIES, SERVICES, BUDGETS, MESSAGE_MAX, emailError, phoneError, localDigits } from '@/lib/journey/contact-data';
+import { brief, direct, site, COUNTRIES, SERVICES, BUDGETS, MESSAGE_MAX, nameError, emailError, phoneError, localDigits } from '@/lib/journey/contact-data';
 
 /* =====================================================
    02 — THE MISSION BRIEF. An ordinary (non-sticky) section
@@ -54,7 +54,8 @@ function Field({ id, label, required, optional, error, wide, done, select, i = 0
 
 function validate(v) {
   const e = {};
-  if (!v.name.trim()) e.name = 'Please tell us your name.';
+  const nm = nameError(v.name);
+  if (nm) e.name = nm;
   const em = emailError(v.email);
   if (em) e.email = em;
   const ph = phoneError(v.phone, v.country);
