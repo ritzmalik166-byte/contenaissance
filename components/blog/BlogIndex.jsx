@@ -192,8 +192,8 @@ export default function BlogIndex({ posts = [], topics = [] }) {
 
         {/* <Link href={`/blog/${featured.slug}`} className="jfeat" data-cursor="Read"> */}
         <Link href={`/blog/${featured.slug}`} className="jfeat">
-          <div className="jfeat__media" data-reveal="media">
-            <img src={featured.image || '/images/logo-600.webp'} alt={featured.title || ''} data-parallax="6" />
+          <div className="jfeat__media">
+            <img src={featured.image || '/images/logo-600.webp'} alt={featured.title || ''} fetchPriority="high" />
           </div>
           <div className="jfeat__copy">
             <h2 className="kicker">Latest Article</h2>

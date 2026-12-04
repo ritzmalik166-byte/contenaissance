@@ -165,10 +165,11 @@ export default function Orbit({ list }) {
   const m = list[front];
   const pick = (i, item) => {
     // a drag that ends on a card is not a click
-    if (st.current.moved > 6) return;
-    if (i === front) {
-      if (item.full) openVideo(item.full, item.poster);
-    } else toIndex(i);
+    if (st.current.moved > 10) return;
+    // any card plays its film (and turns to the front behind the player);
+    // with the ring auto-turning, "front only" made most clicks just rotate it
+    if (i !== front) toIndex(i);
+    if (item.full) openVideo(item.full, item.poster);
   };
 
   return (
@@ -201,7 +202,7 @@ export default function Orbit({ list }) {
                 className={`pv-orbit__card${i === front ? ' is-front' : ''}`}
                 style={{ transform: `rotateY(${i * step}deg) translateZ(${radius}px)` }}
                 onClick={() => pick(i, it)}
-                aria-label={i === front ? `${it.title}. Play` : `Turn to ${it.title}`}
+                aria-label={`${it.title}. Play`}
               >
                 <img src={it.thumb || it.poster} alt="" loading="lazy" decoding="async" draggable={false} />
                 <span className="pv-orbit__code">{it.code}</span>

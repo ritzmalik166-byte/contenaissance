@@ -1481,3 +1481,14 @@ figure.pv-tile__card { cursor: default; }
   .pv-mission__cat { display: none; }
   .pv-mission__body { -webkit-line-clamp: 2; }
 }
+
+/* the flat tilt/ring layers sat in front of cards turned away from the
+   camera and swallowed their clicks (grab cursor, nothing opened);
+   only the cards take the pointer, the stage still catches drags */
+.pv-orbit__tilt,
+.pv-orbit__ring {
+  pointer-events: none;
+}
+.pv-orbit__card {
+  pointer-events: auto;
+}
