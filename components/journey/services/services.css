@@ -845,6 +845,9 @@ button.sv-phone__screen {
   top: 0;
   left: 8%;
   rotate: -5deg;
+  z-index: 1;
+  cursor: pointer;
+  pointer-events: auto;
 }
 /* the finished piece: a vertical video in front of the still */
 .sv-gen__card--front {
