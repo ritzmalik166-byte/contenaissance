@@ -2462,3 +2462,47 @@ button.sv-phone__screen {
     -webkit-line-clamp: 3;
   }
 }
+
+/* =====================================================
+   PHONES / PORTRAIT TABLETS: bring the showcases back.
+   They were hidden below 1100px; here each one floats over
+   its planet in the upper half, scaled down, above the copy.
+===================================================== */
+@media (max-width: 760px), (max-width: 1199px) and (max-aspect-ratio: 17/20) {
+  .sv-world--left .sv-show,
+  .sv-world--right .sv-show {
+    display: block;
+    top: calc(var(--sv-show-top, 22vh) + (0.5 - var(--p, 0.5)) * -30px);
+    right: auto;
+    left: 50%;
+    width: 460px;
+    translate: -50% -50%;
+    scale: var(--sv-show-scale, 0.6);
+    transform-origin: 50% 50%;
+    z-index: 1;
+  }
+  /* the dark scrim under the copy must not cover the showcase */
+  .sv-world .sv-panel {
+    z-index: 2;
+  }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .sv-world .sv-show {
+    --sv-show-scale: 0.48;
+    --sv-show-top: 22vh;
+  }
+}
+@media (min-width: 480px) and (max-width: 1199px) and (max-aspect-ratio: 17/20) {
+  .sv-world .sv-show {
+    --sv-show-scale: 0.72;
+    --sv-show-top: 26vh;
+  }
+}
+@media (max-width: 760px), (max-width: 1199px) and (max-aspect-ratio: 17/20) {
+  /* small captions and the network chart collide with the heading at this size */
+  .sv-show .sv-id__note,
+  .sv-show .sv-gen__note,
+  .sv-show .sv-net__chart {
+    display: none;
+  }
+}
