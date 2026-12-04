@@ -6032,3 +6032,15 @@ textarea {
     max-width: none;
   }
 }
+
+/* small phones: arrows only, so pages + arrows stay on one row */
+@media (max-width: 480px) {
+  .jpagination { flex-wrap: nowrap; gap: 6px; }
+  .jpagination__pages { flex-wrap: nowrap; gap: 4px; }
+  .jpagination__label { display: none; }
+  .jpagination__arrow { min-width: 36px; padding: 0 !important; }
+  .jpagination__ellipsis { min-width: 14px; }
+}
+@media (max-width: 360px) {
+  .jpagination button { min-width: 32px; height: 32px; font-size: 11px; }
+}

@@ -1503,3 +1503,35 @@ figure.pv-tile__card { cursor: default; }
 .pv.gl-off .pv-hero .j-stage {
   opacity: 1;
 }
+
+/* phones: archive buttons, finale badge + title */
+@media (max-width: 760px) {
+  .pv-archive__btns { width: 100%; }
+  .pv-archive__btns .pv-more {
+    flex: 1;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 16px;
+    white-space: nowrap;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+  .pv-countdown {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 8px;
+    padding: 8px 12px;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+  }
+  .pv-countdown__status { display: inline; }
+  .pv-countdown__t { min-width: 0; padding-left: 8px; }
+  .pv-finale__inner { width: calc(100vw - 2 * var(--pad)); }
+  .pv-finale__title { font-size: clamp(26px, 7.6vw, 38px); line-height: 1.08; }
+}
+@media (max-width: 420px) {
+  /* too narrow for the full readout: keep code + countdown */
+  .pv-countdown__status { display: none; }
+}
+.pv-countdown .pv-countdown__status { color: inherit; }
+.pv-countdown .pv-countdown__status > span { color: var(--ink-3); }

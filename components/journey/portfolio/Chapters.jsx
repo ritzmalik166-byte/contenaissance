@@ -290,7 +290,10 @@ export function FinaleChapter() {
         <div className="j-beat j-center pv-finale__inner" data-in="0.3" data-out="9">
           <p className="pv-countdown ij-mono" aria-hidden="true">
             <i className="pv-countdown__dot" />
-            {code} <span>·</span> {launched ? 'Launch window open' : status}
+            {code}
+            <span className="pv-countdown__status">
+              <span>·</span> {launched ? 'Launch window open' : status}
+            </span>
             <b key={t} className="pv-countdown__t">
               {COUNT[t]}
             </b>

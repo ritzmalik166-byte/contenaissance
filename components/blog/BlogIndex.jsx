@@ -302,7 +302,7 @@ export default function BlogIndex({ posts = [], topics = [] }) {
                 router.push(`?${params.toString()}`, { scroll: false });
               }}
             >
-              ← Previous
+              ←<span className="jpagination__label"> Previous</span>
             </button>
 
 <div className="jpagination__pages">
@@ -351,7 +351,7 @@ export default function BlogIndex({ posts = [], topics = [] }) {
                 router.push(`?${params.toString()}`, { scroll: false });
               }}
             >
-              Next →
+              <span className="jpagination__label">Next </span>→
             </button>
           </nav>
         )}
