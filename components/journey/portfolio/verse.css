@@ -1492,3 +1492,14 @@ figure.pv-tile__card { cursor: default; }
 .pv-orbit__card {
   pointer-events: auto;
 }
+
+/* opening: nothing of the hero (frame corners, core tag, kicker) shows on
+   a bare black screen while the scene loads; it all fades in with the world */
+.pv .pv-hero .j-stage {
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.pv.is-ready .pv-hero .j-stage,
+.pv.gl-off .pv-hero .j-stage {
+  opacity: 1;
+}

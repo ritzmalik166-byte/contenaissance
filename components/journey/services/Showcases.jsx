@@ -216,11 +216,13 @@ function CreativeShow({ live }) {
   return (
     <div className={`sv-gen is-k${k}`} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)}>
       <div className="sv-gen__stage">
-        <figure className="sv-gen__card sv-gen__card--back">
+        <button type="button" className="sv-gen__card sv-gen__card--back" onClick={() => openVideo(S[pk].imageFull || S[pk].imageVideo, S[pk].image)} data-cursor="PLAY" aria-label="Play the source film">
           {S.map((m, i) => (
-            <img key={m.image} className={`sv-gen__slide${i === pk ? ' is-cur' : ''}`} src={m.image} alt="" loading="lazy" decoding="async" />
+            <span key={m.image} className={`sv-gen__slide${i === pk ? ' is-cur' : ''}`}>
+              <LiveVideo src={m.imageVideo} poster={m.image} live={live && i === pk} />
+            </span>
           ))}
-        </figure>
+        </button>
         <button type="button" className="sv-gen__card sv-gen__card--front" onClick={() => openVideo(S[pk].video, S[pk].poster)} data-cursor="PLAY" aria-label="Play the final frame">
           {S.map((m, i) => (
             <span key={m.video} className={`sv-gen__slide${i === pk ? ' is-cur' : ''}`}>
