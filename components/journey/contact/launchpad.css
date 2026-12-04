@@ -1254,5 +1254,19 @@
   }
   .lp-coords {
     padding-top: 6vh;
+    padding-bottom: 4vh;
+  }
+  /* phones (incl. Galaxy Z Fold cover/inner screens): no black screen between the
+     map card and the finale — bring the closing copy up and shorten the scroll */
+  .lp-finale {
+    height: 105vh;
+  }
+  .lp-finale__inner {
+    top: 26%;
+  }
+  .lp-finale__inner .j-title,
+  .lp-finale__inner h2 {
+    font-size: clamp(30px, 8.6vw, 44px);
+    text-wrap: balance;
   }
 }
