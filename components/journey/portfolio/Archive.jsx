@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { openVideo } from '@/components/VideoModal';
 import LiveVideo from '../ui/LiveVideo';
 import Orbit from './Orbit';
-import { useTilt, useInView } from './tilt';
+import { useTilt, useInView, useOnScreen } from './tilt';
 import { archive, archiveCopy, CATEGORIES } from '@/lib/journey/portfolio-data';
 
 /* =====================================================
@@ -23,12 +23,14 @@ function Tile({ m, i }) {
   const ref = useRef(null);
   const [hover, setHover] = useState(false);
   useTilt(ref, { max: 8 });
+  // previews play on their own while the tile is on screen (hover is only a lift / glare effect now)
+  const onScreen = useOnScreen(ref);
   const isVideo = !!m.full;
   const inner = (
     <>
       <span className="pv-tile__media">
         <img src={m.poster} alt="" loading="lazy" decoding="async" />
-        {isVideo && <LiveVideo src={m.preview} poster={m.poster} live={hover} />}
+        {isVideo && <LiveVideo src={m.preview} poster={m.poster} live={onScreen || hover} />}
       </span>
       <span className="pv-tile__shade" aria-hidden="true" />
       <span className="pv-tile__glare" aria-hidden="true" />

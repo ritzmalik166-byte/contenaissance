@@ -55,6 +55,19 @@ export function useTilt(ref, { max = 9 } = {}) {
 }
 
 /** true once the element has scrolled into view (stays true) */
+/** true while the element is on screen (unlike useInView, it turns false again when it leaves) */
+export function useOnScreen(ref, threshold = 0.35) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const io = new IntersectionObserver(([e]) => setOn(e.isIntersecting), { threshold });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref, threshold]);
+  return on;
+}
+
 export function useInView(ref, margin = '0px 0px -12% 0px') {
   const [seen, setSeen] = useState(false);
   useEffect(() => {

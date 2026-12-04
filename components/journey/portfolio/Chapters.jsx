@@ -141,7 +141,6 @@ export function MissionChapter({ m, k }) {
   const bar = useRef(null);
   const step = useJStep(ref, 0);
   const active = useJActive(ref);
-  const [hover, setHover] = useState(false);
   // most films are vertical (9:16); in this 16:9 screen they are shown whole over a blurred copy
   // of the poster instead of being cropped to a blurry, zoomed-in strip
   const poster = useRef(null);
@@ -158,7 +157,8 @@ export function MissionChapter({ m, k }) {
   const last = k === featured.length - 1;
   const id = `pv-m${k}`;
   const play = () => openVideo(m.full, m.poster);
-  const live = active && on && hover;
+  // the preview plays on its own while this mission is on screen (hover only adds the lift / glow)
+  const live = active && on;
   return (
     <section ref={ref} id={`mission-${m.code}`} className={`j-ch pv-mission pv-mission--${side}${on ? ' is-on' : ''}${last ? ' pv-mission--last' : ''}`} data-ch={`mission-${k}`} aria-labelledby={id}>
       <div className="j-stage">
@@ -177,10 +177,6 @@ export function MissionChapter({ m, k }) {
               type="button"
               className={`pv-screen__frame${portrait ? ' is-portrait' : ''}${live ? ' is-live' : ''}`}
               onClick={play}
-              onPointerEnter={() => setHover(true)}
-              onPointerLeave={() => setHover(false)}
-              onFocus={() => setHover(true)}
-              onBlur={() => setHover(false)}
               aria-label={`Play ${m.title}`}
             >
               <img ref={poster} src={m.poster} alt="" loading="lazy" decoding="async" onLoad={measure} />
@@ -208,7 +204,7 @@ export function MissionChapter({ m, k }) {
               </svg>
             </span>
             <span className="pv-screen__hint" aria-hidden="true">
-              <span className="pv-hint--hover">Hover to preview · Click to play</span>
+              <span className="pv-hint--hover">Click to play the full film</span>
               <span className="pv-hint--tap">Tap to play</span>
             </span>
           </div>
