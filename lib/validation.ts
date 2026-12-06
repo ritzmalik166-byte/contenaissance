@@ -1,3 +1,4 @@
+import { isValidEmail as isValidEmailStrict } from "@/lib/journey/contact-data";
 export const EMAIL_REGEX =
   /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 
@@ -10,7 +11,7 @@ export const EMAIL_INVALID_MESSAGE =
 export function isValidEmail(value: string) {
   const trimmed = value.trim();
   if (!trimmed || trimmed.length > 254) return false;
-  return EMAIL_REGEX.test(trimmed);
+  return EMAIL_REGEX.test(trimmed) && isValidEmailStrict(trimmed);
 }
 
 export function getEmailValidationError(value: string) {

@@ -1,5 +1,6 @@
 
 import { NextRequest, NextResponse } from 'next/server';
+import { nameError, emailError } from '@/lib/journey/contact-data';
 
 export const runtime = 'nodejs';
 
@@ -15,6 +16,12 @@ export async function POST(request: NextRequest) {
         { error: 'Action must be send or verify.' },
         { status: 400 }
       );
+    }
+
+    // refuse a bad name/email before an OTP is ever sent
+    if (body.action === 'send' && (body.fullName !== undefined || body.email !== undefined)) {
+      const invalid = nameError(body.fullName) || emailError(body.email);
+      if (invalid) return NextResponse.json({ error: invalid }, { status: 400 });
     }
 
     const cookie = request.headers.get('cookie');

@@ -957,20 +957,31 @@
   background: var(--gold-2);
 }
 /* always on screen: the embed's own "Open in Maps" only shows once the real map fades in, under this card */
+.lp-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.lp-card__actions .lp-card__go { margin-top: 0; }
 .lp-card__alt {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 18px 0 0 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid rgba(233, 185, 73, 0.45);
+  padding: 11px 18px;
+  border: 1px solid rgba(233, 185, 73, 0.55);
+  border-radius: 999px;
+  background: rgba(8, 8, 10, 0.6);
   color: var(--gold);
   font: 500 11px/1 var(--font-body);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   transition: border-color 0.3s;
 }
-.lp-card__alt:hover { border-color: var(--gold); }
+.lp-card__alt:hover { border-color: var(--gold); background: rgba(233, 185, 73, 0.1); }
 
 /* =====================================================
    04 · END OF TRANSMISSION
@@ -1036,6 +1047,15 @@
   .lp-lines {
     grid-column: 1 / -1;
   }
+  /* labels share one row, their content the next, so both columns line up */
+  .lp-direct > .lp-direct__label--social,
+  .lp-direct > .lp-social { grid-column: 1; }
+  .lp-direct > .lp-direct__label--status,
+  .lp-direct > .lp-status { grid-column: 2; }
+  .lp-direct > .lp-direct__label { grid-row: 4; align-self: end; }
+  .lp-direct > .lp-social,
+  .lp-direct > .lp-status { grid-row: 5; align-self: start; }
+  .lp-direct > .lp-social { align-content: start; }
 }
 
 @media (max-width: 760px) {

@@ -4,6 +4,7 @@
 import { useEffect, useId, useState } from 'react';
 import { ArrowUpRight } from './Icons';
 import './CompactEnquiryForm.css';
+import { nameError, emailError } from '@/lib/journey/contact-data';
 
 const serviceOptions = [
   'AI Brand Films',
@@ -75,6 +76,12 @@ export default function CompactEnquiryForm({
     const data = Object.fromEntries(
       new FormData(event.currentTarget)
     );
+
+    const invalid = nameError(data.name) || emailError(data.email);
+    if (invalid) {
+      setError(invalid);
+      return;
+    }
 
     setFormData(data);
     setError('');

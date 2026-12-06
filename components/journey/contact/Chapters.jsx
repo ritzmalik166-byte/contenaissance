@@ -98,12 +98,14 @@ export function CoordsChapter() {
             </p>
             <h3>Contenaissance</h3>
             <address>{BASE.address}</address>
+            <div className="lp-card__actions">
             <a className="lp-card__go" href={directionsUrl} target="_blank" rel="noopener noreferrer" data-cursor="ROUTE">
               Get directions <span aria-hidden="true">→</span>
             </a>
             <a className="lp-card__alt" href={mapsUrl} target="_blank" rel="noopener noreferrer">
               Open in Maps <span aria-hidden="true">↗</span>
             </a>
+            </div>
           </div>
         </div>
       </div>

@@ -6,6 +6,7 @@ import { gsap, useGSAP } from '@/lib/user/gsap';
 import { site } from '@/lib/user/content';
 import { ArrowUpRight, Mail, Phone, Pin } from '../Icons';
 import SEOHeading from '../SEOHeading';
+import { nameError, emailError } from '@/lib/journey/contact-data';
 
 const serviceOptions = [
   "AI Brand Films",
@@ -53,6 +54,12 @@ export default function ContactForm() {
     if (loading) return;
 
     const data = Object.fromEntries(new FormData(e.currentTarget));
+
+    const invalid = nameError(data.name) || emailError(data.email);
+    if (invalid) {
+      setError(invalid);
+      return;
+    }
 
     setFormData(data);
     setError("");

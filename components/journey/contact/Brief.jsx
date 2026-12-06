@@ -407,7 +407,7 @@ export default function Brief() {
               </li>
             </ul>
 
-            <p className="ij-mono lp-direct__label">Follow the signal</p>
+            <p className="ij-mono lp-direct__label lp-direct__label--social">Follow the signal</p>
             <ul className="lp-social">
               {Object.entries(SOCIAL).map(([k, { label, icon }]) => (
                 <li key={k}>
@@ -420,7 +420,7 @@ export default function Brief() {
               ))}
             </ul>
 
-            <p className="ij-mono lp-direct__label">Transmission status</p>
+            <p className="ij-mono lp-direct__label lp-direct__label--status">Transmission status</p>
             <Status status={status} error={error} />
           </aside>
         </div>

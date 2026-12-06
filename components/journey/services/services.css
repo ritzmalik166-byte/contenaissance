@@ -227,12 +227,12 @@
   color: var(--gold);
 }
 .sv-caps__t {
-  transition: color 0.3s, transform 0.5s var(--ease);
+  transition: color 0.3s;
 }
+/* colour only: a sideways nudge pushed the open title out of line with its body and the other items */
 .sv-caps button:hover .sv-caps__t,
 .sv-caps li.is-open .sv-caps__t {
   color: var(--gold-2);
-  transform: translateX(6px);
 }
 .sv-caps button i {
   position: relative;
