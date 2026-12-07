@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
-    alternates: { canonical: slug },
+    alternates: { canonical: `https://www.contenaissance.com/blog/${post.slug || slug}` },
     openGraph: {
       title,
       description,
