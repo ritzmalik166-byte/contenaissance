@@ -1290,3 +1290,22 @@
     text-wrap: balance;
   }
 }
+/* tall, narrow phones (Galaxy Z Fold cover screen 412×968 etc.): the copy sat in
+   the top quarter, leaving a big empty band before the footer — sit it lower, nearer
+   the horizon, shorten the scroll and pull the footer card up */
+@media (max-width: 760px) and (max-aspect-ratio: 1/2) {
+  .lp-finale {
+    height: 100vh;
+    height: 100svh;
+  }
+  .lp-finale__inner {
+    top: 40%;
+  }
+  /* the finale's lower half is empty sky: slide the footer card up over it */
+  .journey.lp .m-footer {
+    margin-top: -42vh;
+    margin-top: -42svh;
+    padding-top: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.88) 25%);
+  }
+}
