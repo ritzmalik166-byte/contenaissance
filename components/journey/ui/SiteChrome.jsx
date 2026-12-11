@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import { useReveal } from '../hooks';
 import Navigation from './Navigation';
 import { Footer } from '../Closing';
@@ -14,8 +15,11 @@ import '../journey.css';
    "ready" at once: there is no WebGL world to wait for.
 ===================================================== */
 export function SiteNav() {
+  const pathname = usePathname();
+  const isArticle = pathname?.startsWith('/blog/') ?? false;
+
   return (
-    <div className="journey is-ready site-chrome site-chrome--nav">
+    <div className={`journey is-ready site-chrome site-chrome--nav${isArticle ? ' site-chrome--article' : ''}`}>
       <Navigation />
     </div>
   );

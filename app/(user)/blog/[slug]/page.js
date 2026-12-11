@@ -53,13 +53,13 @@ export default async function BlogPostPage({ params }) {
   const { next, related } = await getNeighbours(slug);
 
   return (
-    <>
+    <div className="art-page">
       <Article
         post={post}
         next={next ? strip(next) : null}
         related={(related || []).map(strip).filter(Boolean)}
       />
       <Cta />
-    </>
+    </div>
   );
 }
