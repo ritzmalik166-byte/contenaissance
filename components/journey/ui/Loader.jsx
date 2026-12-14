@@ -36,10 +36,10 @@ export default function Loader({ onDone }) {
     try {
       repeat = sessionStorage.getItem('cn-visited') === '1';
       sessionStorage.setItem('cn-visited', '1');
-    } catch {}
-    const BUDGET = repeat ? 3000 : 4000;
-    const ASSEMBLE = repeat ? 0.8 : 1.1; // logo assembly, seconds
-    const MARK_AT = ASSEMBLE - 0.2; // real logo starts fading in
+    } catch { }
+    const BUDGET = repeat ? 1200 : 1600;
+    const ASSEMBLE = repeat ? 0.5 : 0.7;
+    const MARK_AT = ASSEMBLE - 0.15;
 
     const img = new Image();
     img.onload = () => {
@@ -96,7 +96,7 @@ export default function Loader({ onDone }) {
         finished = true;
         setGone(true);
         onDone?.();
-        setTimeout(() => setRemoved(true), 1600);
+        setTimeout(() => setRemoved(true), 700);
         return;
       }
       raf = requestAnimationFrame(draw);
