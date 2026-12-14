@@ -30,15 +30,22 @@ function bindMagnetic(el) {
   const strength = parseFloat(el.dataset.magnetic) || 0.35;
   const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3.out' });
   const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3.out' });
+  let rect = null;
+  const enter = () => { rect = el.getBoundingClientRect(); };
   const move = (e) => {
-    const r = el.getBoundingClientRect();
+    const r = rect || (rect = el.getBoundingClientRect());
     xTo((e.clientX - (r.left + r.width / 2)) * strength);
     yTo((e.clientY - (r.top + r.height / 2)) * strength);
   };
-  const leave = () => gsap.to(el, { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, 0.4)', overwrite: true });
+  const leave = () => {
+    rect = null;
+    gsap.to(el, { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, 0.4)', overwrite: true });
+  };
+  el.addEventListener('pointerenter', enter);
   el.addEventListener('pointermove', move);
   el.addEventListener('pointerleave', leave);
   return () => {
+    el.removeEventListener('pointerenter', enter);
     el.removeEventListener('pointermove', move);
     el.removeEventListener('pointerleave', leave);
     gsap.set(el, { x: 0, y: 0 });
@@ -56,8 +63,10 @@ function bindTilt(el) {
   gsap.set(el, { transformPerspective: 1000 });
   const rx = gsap.quickTo(el, 'rotateX', { duration: 0.7, ease: 'power3.out' });
   const ry = gsap.quickTo(el, 'rotateY', { duration: 0.7, ease: 'power3.out' });
+  let rect = null;
+  const enter = () => { rect = el.getBoundingClientRect(); };
   const move = (e) => {
-    const r = el.getBoundingClientRect();
+    const r = rect || (rect = el.getBoundingClientRect());
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;
     ry((px - 0.5) * max * 2);
@@ -65,10 +74,15 @@ function bindTilt(el) {
     el.style.setProperty('--gx', `${px * 100}%`);
     el.style.setProperty('--gy', `${py * 100}%`);
   };
-  const leave = () => gsap.to(el, { rotateX: 0, rotateY: 0, duration: 1.1, ease: 'elastic.out(1, 0.5)', overwrite: true });
+  const leave = () => {
+    rect = null;
+    gsap.to(el, { rotateX: 0, rotateY: 0, duration: 1.1, ease: 'elastic.out(1, 0.5)', overwrite: true });
+  };
+  el.addEventListener('pointerenter', enter);
   el.addEventListener('pointermove', move);
   el.addEventListener('pointerleave', leave);
   return () => {
+    el.removeEventListener('pointerenter', enter);
     el.removeEventListener('pointermove', move);
     el.removeEventListener('pointerleave', leave);
   };
@@ -157,11 +171,15 @@ export default function Motion() {
       if (skewEls.length) {
         const setters = skewEls.map((el) => gsap.quickSetter(el, 'skewY', 'deg'));
         let current = 0;
+        let lastSent = 0;
         skewTick = () => {
           const vel = window.__lenis?.velocity || 0;
           const target = gsap.utils.clamp(-5, 5, vel * 0.18);
+          if (current === 0 && target === 0) return;
           current += (target - current) * 0.12;
           if (Math.abs(current) < 0.01) current = 0;
+          if (current === lastSent) return;
+          lastSent = current;
           setters.forEach((s) => s(current));
         };
         gsap.ticker.add(skewTick);

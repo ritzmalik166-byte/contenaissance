@@ -32,12 +32,14 @@ export default function FloatingContact() {
       if (watched.size && mo) mo.disconnect();
     };
     // footers can mount after this effect (client navigation, lazy sections)
-    mo = new MutationObserver(attach);
-    mo.observe(document.body, { childList: true, subtree: true });
     attach();
+    if (!watched.size) {
+      mo = new MutationObserver(attach);
+      mo.observe(document.body, { childList: true, subtree: true });
+    }
     return () => {
       io.disconnect();
-      mo.disconnect();
+      mo?.disconnect();
     };
   }, [pathname]);
 

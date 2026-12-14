@@ -177,7 +177,7 @@ export default function UserLayout({ children }) {
         `}
       </Script>
 
-      <Script id="microsoft-clarity" strategy="afterInteractive">
+      <Script id="microsoft-clarity" strategy="lazyOnload">
         {`
           (function(c,l,a,r,i,t,y){
             c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -194,7 +194,7 @@ export default function UserLayout({ children }) {
         {children}
         {/* <VideoModal /> is rendered by <Shell> — a second copy opened two players */}
         <FloatingContact />
-        </Shell>
+      </Shell>
     </div>
   );
 }

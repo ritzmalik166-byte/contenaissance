@@ -12,4 +12,4 @@ const nextConfig = {
   },
 };
 
-export default {...nextConfig, images: {unoptimized: true}};
+export default nextConfig;

@@ -22,7 +22,7 @@ const BLOG_SELECT = `
 `;
 
 async function listBlogs(status?: string | null) {
-  await promoteScheduledBlogs();
+  // await promoteScheduledBlogs();
 
   let sql = `${BLOG_SELECT}`;
   const params: string[] = [];
@@ -64,7 +64,7 @@ function resolvePublicationFields(
 
 export async function GET(request: Request) {
   try {
-    await promoteScheduledBlogs();
+    // await promoteScheduledBlogs();
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status");
 
