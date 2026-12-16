@@ -85,8 +85,6 @@ export function Footer() {
   };
   return (
     <footer className="m-sec m-footer" data-ch="footer">
-      {/* Font Awesome 4.7 — the icon font the 3D social tiles were designed with (hoisted to <head> by React) */}
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" precedence="default" />
       <div className="m-wrap">
         {/* Stay in orbit — first thing after the logo forms */}
         <section className="m-orbit" aria-labelledby="m-orbit-title">
@@ -156,13 +154,10 @@ export function Footer() {
               {Object.entries(SOCIAL).map(([k, { label, icon }]) => (
                 <li key={k} className={`is-${k}`}>
                   <a href={site.social[k]} target="_blank" rel="noopener noreferrer" aria-label={label}>
-                    {k === 'twitter' ? (
-                      <svg className="m-fa-x" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d={icon} />
-                      </svg>
-                    ) : (
-                      <i className={`fa fa-${k}`} aria-hidden="true" />
-                    )}
+                    {/* inline SVGs: the Font Awesome stylesheet from a CDN blocked first paint */}
+                    <svg className="m-fa-x" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d={icon} />
+                    </svg>
                   </a>
                 </li>
               ))}

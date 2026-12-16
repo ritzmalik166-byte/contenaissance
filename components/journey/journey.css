@@ -951,7 +951,7 @@
   line-height: 80px;
   transition: 0.5s;
 }
-/* X has no Font Awesome 4 glyph: same size/colour as the .fa icons */
+/* inline SVG social icons (all of them; the Font Awesome CDN font is gone) */
 .m-footer .m-footer__social > li .m-fa-x {
   display: inline-block;
   width: 36px;

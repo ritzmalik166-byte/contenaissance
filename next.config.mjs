@@ -23,6 +23,9 @@ const nextConfig = {
   experimental: {
     // `next dev` / `next build` remind about security upgrades only
     agentUpgrade: 'security',
+    // put each page's CSS in a <style> tag inside the HTML instead of
+    // separate <link> files the browser must fetch before first paint
+    inlineCss: true,
   },
 };
 
