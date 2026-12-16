@@ -10,6 +10,21 @@ import { Blog, Footer } from './Closing';
 import { projects, tools } from '@/lib/journey/data';
 import './journey.css';
 
+function hasHardwareWebGL() {
+  try {
+    const c = document.createElement('canvas');
+    // returns null when the browser would fall back to software rendering
+    const g = c.getContext('webgl2', { failIfMajorPerformanceCaveat: true }) || c.getContext('webgl', { failIfMajorPerformanceCaveat: true });
+    if (!g) return false;
+    const ext = g.getExtension('WEBGL_debug_renderer_info');
+    const name = ext ? String(g.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : '';
+    g.getExtension('WEBGL_lose_context')?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+  } catch {
+    return false;
+  }
+}
+
 /* =====================================================
    CONTENAISSANCE — EARTH → ROCKET → SPACE → AI UNIVERSE
    A real website (HTML content, links, video, SEO) laid
@@ -29,6 +44,16 @@ export default function Journey({ posts = [] }) {
     let world = null;
     let cancelled = false;
     const mobile = window.matchMedia('(max-width: 760px)').matches || isTouch() || (navigator.hardwareConcurrency || 8) <= 4;
+    // Without a real GPU (software WebGL: SwiftShader / llvmpipe, GPU
+    // blocklisted, hardware acceleration off) every 3D frame is drawn by the
+    // CPU and the page freezes for seconds. Use the flat, non-WebGL layout.
+    if (!hasHardwareWebGL()) {
+      setGl('off');
+      requestAnimationFrame(() => window.dispatchEvent(new Event('journey:ready')));
+      return () => {
+        cancelled = true;
+      };
+    }
     import('@/lib/journey/engine').then(({ createJourney }) => {
       if (cancelled) return;
       world = createJourney({ canvas: canvas.current, root: root.current, mobile, reduced: prefersReducedMotion(), projects, tools });

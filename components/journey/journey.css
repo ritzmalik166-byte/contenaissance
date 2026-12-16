@@ -2604,6 +2604,12 @@ html:has(.journey) .floating-contact {
   opacity: 1;
   transform: none;
 }
+/* the headline is the page's largest paint: keep it visible from the first
+   frame (only its rise waits for the loader) so the browser counts it as
+   painted at once instead of after the 3D world has loaded */
+.j-hero > .j-hero__title {
+  opacity: 1;
+}
 .is-ready .j-hero > :nth-child(1) { transition-delay: 0.5s; }
 .is-ready .j-hero > :nth-child(2) { transition-delay: 0.65s; }
 .is-ready .j-hero > :nth-child(3) { transition-delay: 0.9s; }
