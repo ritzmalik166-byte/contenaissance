@@ -29,7 +29,7 @@ export default async function BlogPage() {
         video={v('13')}
       /> */}
       <Suspense fallback={<div className="journal" />}>
-        <BlogIndex posts={posts} topics={topics} />
+        <BlogIndex posts={list} topics={topics} />
       </Suspense>
       <Cta />
     </>

@@ -4,6 +4,13 @@ function getBlobServiceClient(): BlobServiceClient {
   const connectionString = process.env.AZURE_STORAGE_CONNECTION_STRING?.trim();
 
   if (connectionString) {
+    // the .env example ships with AccountName=your_account; catch it before Azure
+    // fails with a confusing "getaddrinfo ENOTFOUND your_account.blob.core.windows.net"
+    if (/AccountName=your_account\b/i.test(connectionString)) {
+      throw new Error(
+        "Azure Storage is not configured: AZURE_STORAGE_CONNECTION_STRING still has the placeholder 'your_account'. Set the real connection string for the 'contenaissance' storage account.",
+      );
+    }
     return BlobServiceClient.fromConnectionString(connectionString);
   }
 

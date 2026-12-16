@@ -83,7 +83,7 @@ const GALAXIES = [
     {
         id: 'custom-galaxy-image',
         type: 'image',
-        image: '/services/galaxies/galaxy-01.png',
+        image: '/services/galaxies/galaxy-01.webp',
         position: [0, -3, -100],
         imageSize: [13, 9],
         rotation: 0,
@@ -118,7 +118,7 @@ const GALAXIES = [
     // {
     //     id: 'custom-galaxy-image2',
     //     type: 'image',
-    //     image: '/services/galaxies/galaxy-02.png',
+    //     image: '/services/galaxies/galaxy-02.webp',
     //     position: [0, 2, -150],
     //     imageSize: [12, 8.5],
     //     rotation: 0,
